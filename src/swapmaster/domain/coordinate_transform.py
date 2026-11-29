@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import isclose, isfinite
+from typing import cast
 
 from swapmaster.domain.evidence import Evidence
 
@@ -38,14 +39,19 @@ def _validate_rotation(matrix: Matrix3) -> None:
 
 
 def _rotate(matrix: Matrix3, vector: Vector3) -> Vector3:
-    return tuple(sum(matrix[row][col] * vector[col] for col in range(3)) for row in range(3))  # type: ignore[return-value]
+    result = tuple(
+        sum(matrix[row][col] * vector[col] for col in range(3))
+        for row in range(3)
+    )
+    return cast(Vector3, result)
 
 
 def _multiply(first: Matrix3, second: Matrix3) -> Matrix3:
-    return tuple(
+    rows = tuple(
         tuple(sum(first[row][k] * second[k][col] for k in range(3)) for col in range(3))
         for row in range(3)
-    )  # type: ignore[return-value]
+    )
+    return cast(Matrix3, rows)
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,19 +76,30 @@ class CoordinateTransform:
         """Apply active right-handed rotation to a column vector, then translate."""
         _validate_vector(point_mm, "point_mm")
         rotated = _rotate(self.rotation, point_mm)
-        return tuple(rotated[i] + self.translation_mm[i] for i in range(3))  # type: ignore[return-value]
+        return cast(
+            Vector3,
+            tuple(rotated[i] + self.translation_mm[i] for i in range(3)),
+        )
 
     def inverse(self) -> CoordinateTransform:
         """Return rigid inverse using R transpose and -R transpose times t."""
-        inverse_rotation: Matrix3 = tuple(
-            tuple(self.rotation[col][row] for col in range(3)) for row in range(3)
-        )  # type: ignore[assignment]
-        inverse_translation = _rotate(
-            inverse_rotation, tuple(-value for value in self.translation_mm)
+        inverse_rotation: Matrix3 = cast(
+            Matrix3,
+            tuple(
+                tuple(self.rotation[col][row] for col in range(3))
+                for row in range(3)
+            ),
         )
+        negative_translation = cast(
+            Vector3, tuple(-value for value in self.translation_mm)
+        )
+        inverse_translation = _rotate(inverse_rotation, negative_translation)
         return CoordinateTransform(
-            self.target_frame, self.source_frame, inverse_rotation,
-            inverse_translation, self.evidence
+            self.target_frame,
+            self.source_frame,
+            inverse_rotation,
+            inverse_translation,
+            self.evidence,
         )
 
     def then(self, following: CoordinateTransform) -> CoordinateTransform:
@@ -91,8 +108,15 @@ class CoordinateTransform:
             raise ValueError("Transform frames do not connect for composition.")
         rotation = _multiply(following.rotation, self.rotation)
         translated = _rotate(following.rotation, self.translation_mm)
-        translation = tuple(translated[i] + following.translation_mm[i] for i in range(3))
+        translation = cast(
+            Vector3,
+            tuple(translated[i] + following.translation_mm[i] for i in range(3)),
+        )
         evidence = following.evidence if following.evidence.requires_review else self.evidence
         return CoordinateTransform(
-            self.source_frame, following.target_frame, rotation, translation, evidence
+            self.source_frame,
+            following.target_frame,
+            rotation,
+            translation,
+            evidence,
         )
