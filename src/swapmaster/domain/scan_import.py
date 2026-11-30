@@ -142,13 +142,28 @@ def import_scan_csv(
             (i for i, name in enumerate(first_names) if name in {"uncertainty", "sigma", "u"}),
             None,
         )
-        uncertainty_indices: tuple[int | None, int | None, int | None] = tuple(
-            next((i for i, name in enumerate(first_names) if name in aliases), None)
-            for aliases in (
-                {"ux", "uncertainty_x", "sigma_x"},
-                {"uy", "uncertainty_y", "sigma_y"},
-                {"uz", "uncertainty_z", "sigma_z"},
-            )
+        uncertainty_indices: tuple[int | None, int | None, int | None] = (
+            next(
+                (
+                    i for i, name in enumerate(first_names)
+                    if name in {"ux", "uncertainty_x", "sigma_x"}
+                ),
+                None,
+            ),
+            next(
+                (
+                    i for i, name in enumerate(first_names)
+                    if name in {"uy", "uncertainty_y", "sigma_y"}
+                ),
+                None,
+            ),
+            next(
+                (
+                    i for i, name in enumerate(first_names)
+                    if name in {"uz", "uncertainty_z", "sigma_z"}
+                ),
+                None,
+            ),
         )
         if any(index is not None for index in uncertainty_indices) and not all(
             index is not None for index in uncertainty_indices
