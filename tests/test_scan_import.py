@@ -15,8 +15,8 @@ def test_header_csv_converts_inches_and_axis_uncertainty():
         data, source_name="scan.csv", coordinate_frame="scan-frame", unit=ScanLengthUnit.INCH
     )
     assert result.status is ScanImportStatus.READY_FOR_ENGINEERING_REVIEW
-    assert result.points[0].coordinates_mm == (25.4, 50.8, 76.2)
-    assert result.points[0].uncertainty_mm == (2.54, 5.08, 7.62)
+    assert result.points[0].coordinates_mm == pytest.approx((25.4, 50.8, 76.2))
+    assert result.points[0].uncertainty_mm == pytest.approx((2.54, 5.08, 7.62))
     assert result.points[1].point_id == "B"
 
 
