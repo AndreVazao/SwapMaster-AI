@@ -28,10 +28,15 @@ class PlacedComponent:
     identifier: str
     envelope: Envelope3D
     transform: CoordinateTransform
+    uncertainty_budget_mm: Vector3 | None = None
 
     def __post_init__(self) -> None:
         if not self.identifier.strip():
             raise ValueError("Component identifier must be non-empty.")
+        if self.uncertainty_budget_mm is not None and any(
+            not isfinite(value) or value < 0 for value in self.uncertainty_budget_mm
+        ):
+            raise ValueError("uncertainty_budget_mm must contain finite non-negative values.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,16 +65,17 @@ def _bounds(component: PlacedComponent) -> Bounds3:
         sum(abs(rotation[2][i]) * half[i] for i in range(3)),
     )
     center = component.transform.translation_mm
+    uncertainty = component.uncertainty_budget_mm or (0.0, 0.0, 0.0)
     return (
         (
-            center[0] - extents[0],
-            center[1] - extents[1],
-            center[2] - extents[2],
+            center[0] - extents[0] - uncertainty[0],
+            center[1] - extents[1] - uncertainty[1],
+            center[2] - extents[2] - uncertainty[2],
         ),
         (
-            center[0] + extents[0],
-            center[1] + extents[1],
-            center[2] + extents[2],
+            center[0] + extents[0] + uncertainty[0],
+            center[1] + extents[1] + uncertainty[1],
+            center[2] + extents[2] + uncertainty[2],
         ),
     )
 
@@ -127,7 +133,7 @@ def assess_component_pair(
     reasons = (
         "Collision screening uses conservative transformed axis-aligned bounding boxes.",
         "AABB overlap may report false positives; it does not calculate mesh-level collision.",
-        "Movement, thermal growth, service access and engineering safety are not assessed.",
+        "Movement, angular uncertainty, thermal growth, service access and safety are not assessed.",
     )
     if all(overlap > 0.0 for overlap in overlaps):
         return CollisionAssessment(
@@ -151,18 +157,25 @@ def assess_component_pair(
             second_bounds,
             distance,
             required_clearance_mm,
-            (*reasons, "Minimum AABB separation is below the requested clearance."),
+            (*reasons, "Minimum uncertainty-expanded AABB separation is below the requested clearance."),
         )
     evidence_review = (
         first.envelope.evidence.level is not EvidenceLevel.CONFIRMED
         or second.envelope.evidence.level is not EvidenceLevel.CONFIRMED
         or first.transform.evidence.requires_review
         or second.transform.evidence.requires_review
+        or first.uncertainty_budget_mm is None
+        or second.uncertainty_budget_mm is None
     )
     status = (
         CollisionStatus.REVIEW_REQUIRED
         if evidence_review
         else CollisionStatus.PRELIMINARY_CLEAR
+    )
+    uncertainty_note = (
+        "Axis-wise uncertainty budgets are supplied and applied to both component bounds."
+        if first.uncertainty_budget_mm is not None and second.uncertainty_budget_mm is not None
+        else "One or both component uncertainty budgets are missing; nominal bounds are used and review is required."
     )
     return CollisionAssessment(
         status,
@@ -173,5 +186,5 @@ def assess_component_pair(
         second_bounds,
         distance,
         required_clearance_mm,
-        (*reasons, "No AABB interference was detected at the declared placement and clearance."),
+        (*reasons, uncertainty_note, "No AABB interference detected; not a mesh-level or engineering clearance approval."),
     )

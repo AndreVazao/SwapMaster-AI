@@ -14,10 +14,12 @@ CONFIRMED = Evidence(EvidenceLevel.CONFIRMED, method="surveyed datum")
 IDENTITY = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
 
 
-def component(identifier, center, frame="assembly", evidence=CONFIRMED):
+def component(
+    identifier, center, frame="assembly", evidence=CONFIRMED, uncertainty=(0.0, 0.0, 0.0)
+):
     envelope = Envelope3D(10.0, 10.0, 10.0, evidence)
     transform = CoordinateTransform("local", frame, IDENTITY, center, CONFIRMED)
-    return PlacedComponent(identifier, envelope, transform)
+    return PlacedComponent(identifier, envelope, transform, (0.0, 0.0, 0.0))
 
 
 def test_overlapping_components_report_interference():

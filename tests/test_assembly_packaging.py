@@ -20,11 +20,20 @@ def component(identifier, center, frame="vehicle", evidence=CONFIRMED):
         identifier,
         Envelope3D(10.0, 10.0, 10.0, evidence),
         CoordinateTransform("local", frame, IDENTITY, center, CONFIRMED),
+        (0.0, 0.0, 0.0),
     )
 
 
-def volume(evidence=EvidenceLevel.CONFIRMED):
-    return PackagingVolume("vehicle", (-50.0, -50.0, -50.0), (50.0, 50.0, 50.0), evidence)
+def volume(
+    evidence=EvidenceLevel.CONFIRMED, boundary_uncertainty=(0.0, 0.0, 0.0)
+):
+    return PackagingVolume(
+        "vehicle",
+        (-50.0, -50.0, -50.0),
+        (50.0, 50.0, 50.0),
+        evidence,
+        boundary_uncertainty,
+    )
 
 
 def test_integrated_assembly_fits_and_components_are_clear():

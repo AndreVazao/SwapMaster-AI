@@ -133,3 +133,12 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Run pairwise AABB collision/clearance checks across all components
 - [x] Conservative aggregate status with missing-data, frame, outside-volume, interference, clearance and evidence gates
 - [ ] Vehicle model integration, datum uncertainty, dynamic movement, service access and component-specific geometry remain future work
+
+
+## Clearance uncertainty increment
+
+- [x] Optional axis-wise boundary uncertainty for packaging volumes
+- [x] Optional combined component envelope/placement uncertainty budget
+- [x] Conservatively reduce boundary clearances and expand pairwise AABBs
+- [x] Missing uncertainty budgets force review instead of positive clearance approval
+- [ ] Angular uncertainty, correlation, statistical confidence, thermal/dynamic motion and flexible geometry remain unmodelled

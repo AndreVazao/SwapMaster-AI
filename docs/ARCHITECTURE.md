@@ -112,3 +112,8 @@ Interactive 3D review should check packaging, clearances, hole patterns, referen
 ## Integrated assembly packaging
 
 `domain/assembly_packaging.py` aggregates individual envelope placement checks against an explicit vehicle packaging volume and pairwise placed-component AABB interference checks. It reports frame, outside-volume, interference, clearance, review and preliminary packaged states. Component placements are never inferred/optimised; a preliminary result is only screening and does not prove complete vehicle fit, dynamic clearance, service access, structural adequacy, thermal/electrical safety or legal approval.
+
+
+## Axis-wise clearance uncertainty budgets
+
+Placement and pairwise component screening now accept explicit axis-wise non-negative uncertainty budgets. Placement conservatively reduces each reported boundary clearance by the combined component and packaging-boundary budget; collision screening expands component AABBs by the declared target-frame budget. Missing budgets keep otherwise positive results review-required and report nominal geometry. Angular uncertainty, uncertainty correlations, thermal/dynamic motion and flexible geometry are not propagated. Budgets are inputs, not inferred statistical confidence intervals.

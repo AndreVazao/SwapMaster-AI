@@ -72,6 +72,7 @@ def assess_powertrain_assembly(
                 component.transform,
                 available_volume,
                 required_clearance_mm=required_clearance_mm,
+                uncertainty_budget_mm=component.uncertainty_budget_mm,
             ),
         )
         for component in components
