@@ -131,10 +131,12 @@ def import_scan_csv(
                 "Coordinate header units disagree with the explicit unit argument."
             )
         data_rows = rows[1:]
-        x_index, y_index, z_index = first_names.index("x"), first_names.index("y"), first_names.index("z")
+        x_index = first_names.index("x")
+        y_index = first_names.index("y")
+        z_index = first_names.index("z")
         id_index = next((i for i, name in enumerate(first_names) if name in {"id", "point_id"}), None)
         scalar_uncertainty_index = next(
-            (i for i, name in enumerate(header) if name in {"uncertainty", "sigma", "u"}),
+            (i for i, name in enumerate(first_names) if name in {"uncertainty", "sigma", "u"}),
             None,
         )
         uncertainty_indices: tuple[int | None, int | None, int | None] = tuple(
