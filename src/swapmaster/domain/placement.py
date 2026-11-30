@@ -70,7 +70,8 @@ def assess_envelope_placement(
             None,
             None,
             required_clearance_mm,
-            ("Envelope, explicit placement transform and available packaging bounds are required.",),
+            ("Envelope, explicit placement transform and available packaging bounds "
+                "are required.",),
         )
     if transform.target_frame != available_volume.frame:
         return PlacementAssessment(
@@ -116,7 +117,8 @@ def assess_envelope_placement(
     reasons = (
         "Envelope is assumed centred on the source-frame origin.",
         "Rotated geometry is screened using a conservative axis-aligned bounding box.",
-        "Placement, datum, measurement uncertainty and real-world clearances require engineering review.",
+        "Placement, datum, measurement uncertainty and real-world clearances "
+        "require engineering review.",
     )
     if any(value < 0 for value in clearances):
         return PlacementAssessment(
@@ -148,5 +150,9 @@ def assess_envelope_placement(
         bounds,
         clearances,
         required_clearance_mm,
-        (*reasons, "Preliminary envelope fit only; this does not establish collision-free installation or safety."),
+        (
+            *reasons,
+            "Preliminary envelope fit only; this does not establish collision-free "
+            "installation or safety.",
+        ),
     )
