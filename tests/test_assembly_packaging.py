@@ -12,6 +12,7 @@ from swapmaster.domain.evidence import Evidence, EvidenceLevel
 from swapmaster.domain.placement import PackagingVolume
 
 CONFIRMED = Evidence(EvidenceLevel.CONFIRMED, method="surveyed datum")
+IDENTITY = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
 
 
 def component(identifier, center, frame="vehicle", evidence=CONFIRMED):
