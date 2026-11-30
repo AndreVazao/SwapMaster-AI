@@ -166,8 +166,8 @@ def register_measured_points(
     if max_cross <= 1e-9 * max(1.0, _norm(baseline) ** 2):
         raise ValueError("Correspondence source points are collinear or degenerate.")
 
-    # B = sum(target * source^T), following the source-to-target quaternion convention.
-    b = [[sum(target_centered[n][i] * source_centered[n][j] for n in range(count))
+    # B = sum(source * target^T), following the source-to-target quaternion convention.
+    b = [[sum(source_centered[n][i] * target_centered[n][j] for n in range(count))
           for j in range(3)] for i in range(3)]
     sxx, syy, szz = b[0][0], b[1][1], b[2][2]
     trace = sxx + syy + szz
