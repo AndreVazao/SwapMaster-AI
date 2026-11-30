@@ -140,7 +140,7 @@ def import_scan_csv(
             None,
         )
         uncertainty_indices: tuple[int | None, int | None, int | None] = tuple(
-            next((i for i, name in enumerate(header) if name in aliases), None)
+            next((i for i, name in enumerate(first_names) if name in aliases), None)
             for aliases in (
                 {"ux", "uncertainty_x", "sigma_x"},
                 {"uy", "uncertainty_y", "sigma_y"},
