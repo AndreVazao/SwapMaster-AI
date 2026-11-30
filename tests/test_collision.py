@@ -1,14 +1,14 @@
 """Tests for pairwise placed-component collision screening."""
 import pytest
 
-from swapmaster.domain.coordinate_transform import CoordinateTransform
-from swapmaster.domain.dimensions import Envelope3D
-from swapmaster.domain.evidence import Evidence, EvidenceLevel
 from swapmaster.domain.collision import (
     CollisionStatus,
     PlacedComponent,
     assess_component_pair,
 )
+from swapmaster.domain.coordinate_transform import CoordinateTransform
+from swapmaster.domain.dimensions import Envelope3D
+from swapmaster.domain.evidence import Evidence, EvidenceLevel
 
 CONFIRMED = Evidence(EvidenceLevel.CONFIRMED, method="surveyed datum")
 IDENTITY = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
