@@ -127,3 +127,8 @@ Placement and pairwise component screening now accept explicit axis-wise non-neg
 ## Scan CSV import
 
 `domain/scan_import.py` imports strict XYZ CSV data into a named coordinate frame, supports mm/cm/m/in conversion, optional point IDs and scalar or axis-wise uncertainty, and enforces a point-count limit. Header coordinate units must agree with the explicit unit parameter. Missing uncertainty leaves the dataset review-required. Import does not calibrate, register, filter, reject outliers or validate scan accuracy. Only CSV is implemented; PLY/OBJ/STL scan ingestion remains future work.
+
+
+## Streaming scan import
+
+The CSV importer now processes records incrementally rather than materializing all rows, preserving the configured maximum point count and physical line numbers while reducing intermediate memory overhead. It still receives text from the caller; a future application/file service must handle filesystem streaming, cancellation, progress and large-file UI. This does not replace scan calibration, registration or accuracy validation.

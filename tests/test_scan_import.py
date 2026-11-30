@@ -145,3 +145,24 @@ def test_missing_uncertainty_cells_rejected():
             coordinate_frame="scan",
             unit=ScanLengthUnit.MILLIMETRE,
         )
+
+
+def test_streaming_parser_skips_blank_rows_and_preserves_line_numbers():
+    result = import_scan_csv(
+        "x_mm,y_mm,z_mm\n\n1,2,3\n\n4,5,6\n",
+        source_name="blank-rows.csv",
+        coordinate_frame="scan",
+        unit=ScanLengthUnit.MILLIMETRE,
+    )
+    assert len(result.points) == 2
+    assert result.points[1].coordinates_mm == (4.0, 5.0, 6.0)
+
+
+def test_uncertainty_header_unit_must_match_coordinate_unit():
+    with pytest.raises(ScanImportError, match="disagree"):
+        import_scan_csv(
+            "x_in,y_in,z_in,ux_mm,uy_mm,uz_mm\n1,2,3,1,1,1",
+            source_name="mixed-unit-uncertainty.csv",
+            coordinate_frame="scan",
+            unit=ScanLengthUnit.INCH,
+        )

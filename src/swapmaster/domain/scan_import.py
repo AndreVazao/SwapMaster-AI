@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from io import StringIO
 from math import isfinite
+from typing import Iterator
 
 from swapmaster.domain.evidence import Evidence, EvidenceLevel
 
@@ -112,25 +113,36 @@ def import_scan_csv(
         raise ScanImportError("unit must be an explicit ScanLengthUnit.")
     if not isinstance(max_points, int) or isinstance(max_points, bool) or max_points < 1:
         raise ScanImportError("max_points must be a positive integer.")
-    rows = list(csv.reader(StringIO(csv_text)))
-    rows = [row for row in rows if row and any(cell.strip() for cell in row)]
-    if not rows:
+    reader = csv.reader(StringIO(csv_text))
+    first_row: list[str] | None = None
+    first_line = 0
+    for row in reader:
+        if row and any(cell.strip() for cell in row):
+            first_row = row
+            first_line = reader.line_num
+            break
+    if first_row is None:
         raise ScanImportError("CSV contains no data rows.")
-    first_names = [_header_name(cell) for cell in rows[0]]
+    first_names = [_header_name(cell) for cell in first_row]
     header_detected = all(name in first_names for name in ("x", "y", "z"))
     if header_detected:
+        if len(first_names) != len(set(first_names)):
+            raise ScanImportError("CSV header contains duplicate column names.")
         declared_units = {
             suffix
-            for raw, name in zip(rows[0], first_names, strict=True)
-            if name in {"x", "y", "z"}
+            for raw, name in zip(first_row, first_names, strict=True)
+            if name in {
+                "x", "y", "z", "u", "uncertainty", "sigma",
+                "ux", "uy", "uz", "uncertainty_x", "uncertainty_y",
+                "uncertainty_z", "sigma_x", "sigma_y", "sigma_z",
+            }
             for suffix in (_header_unit(raw),)
             if suffix is not None
         }
         if declared_units and declared_units != {unit.value}:
             raise ScanImportError(
-                "Coordinate header units disagree with the explicit unit argument."
+                "Coordinate or uncertainty header units disagree with the explicit unit argument."
             )
-        data_rows = rows[1:]
         x_index = first_names.index("x")
         y_index = first_names.index("y")
         z_index = first_names.index("z")
@@ -170,17 +182,24 @@ def import_scan_csv(
         ):
             raise ScanImportError("Header must provide all three axis-wise uncertainty columns.")
     else:
-        data_rows = rows
         x_index, y_index, z_index = 0, 1, 2
         id_index = None
         scalar_uncertainty_index = None
         uncertainty_indices = (None, None, None)
-    if len(data_rows) > max_points:
-        raise ScanImportError(f"Point count exceeds configured limit ({max_points}).")
     factor = _UNIT_TO_MM[unit]
     points: list[ScanPoint] = []
     identifiers: set[str] = set()
-    for row_index, row in enumerate(data_rows, start=2 if header_detected else 1):
+
+    def data_rows() -> Iterator[tuple[list[str], int]]:
+        if not header_detected:
+            yield first_row, first_line
+        for data_row in reader:
+            if data_row and any(cell.strip() for cell in data_row):
+                yield data_row, reader.line_num
+
+    for row, row_index in data_rows():
+        if len(points) >= max_points:
+            raise ScanImportError(f"Point count exceeds configured limit ({max_points}).")
         required_indices = (x_index, y_index, z_index)
         if max(required_indices) >= len(row):
             raise ScanImportError(f"Line {row_index}: row is missing coordinate columns.")

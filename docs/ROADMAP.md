@@ -161,3 +161,11 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Optional scalar/axis-wise uncertainty import and review gate when absent
 - [x] Finite coordinates, duplicate IDs, malformed rows and point-count limit checks
 - [ ] PLY/OBJ/STL import, scan calibration, frame registration from cloud data, filtering and outlier review remain future work
+
+
+## Scan importer scale increment
+
+- [x] Incremental CSV row parsing to avoid an intermediate full-row list
+- [x] Skip blank lines while preserving reader line numbers
+- [x] Validate coordinate and uncertainty header unit consistency
+- [ ] File-backed streaming, progress/cancellation, PLY/OBJ/STL, calibration and scan alignment remain future work
