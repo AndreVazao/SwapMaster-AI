@@ -67,11 +67,11 @@ def _subtract(a: Vector3, b: Vector3) -> Vector3:
 
 
 def _cross(a: Vector3, b: Vector3) -> Vector3:
-    return cast(Vector3, (
+    return (
         a[1] * b[2] - a[2] * b[1],
         a[2] * b[0] - a[0] * b[2],
         a[0] * b[1] - a[1] * b[0],
-    ))
+    )
 
 
 def _norm(vector: Vector3) -> float:
@@ -119,11 +119,11 @@ def _largest_eigenvector_symmetric(matrix: list[list[float]]) -> tuple[float, ..
 
 def _quaternion_rotation(q: tuple[float, ...]) -> Matrix3:
     w, x, y, z = q
-    return cast(Matrix3, (
+    return (
         (1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)),
         (2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)),
         (2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)),
-    ))
+    )
 
 
 def register_measured_points(
