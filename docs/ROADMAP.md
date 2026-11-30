@@ -107,3 +107,12 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Gate positive preliminary geometry match on confirmed point and transform evidence
 - [x] Test frame mismatch, geometry mismatch, missing transform and review-required evidence
 - [ ] Physical datum validation and uncertainty propagation remain future work
+
+
+## Envelope placement increment
+
+- [x] Explicit frame-bounded packaging volume model
+- [x] Transform a centred unit envelope and conservatively calculate axis-aligned bounds
+- [x] Report six boundary clearances and distinguish outside-volume from clearance-shortfall
+- [x] Evidence and frame gates, with review-required result for non-confirmed inputs
+- [ ] Multi-component collision, service-access, dynamic movement and uncertainty checks

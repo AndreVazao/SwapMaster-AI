@@ -97,3 +97,8 @@ Interactive 3D review should check packaging, clearances, hole patterns, referen
 ## Transformed mounting-point comparison
 
 `assess_transformed_mounting_geometry` compares named mount points using a caller-supplied rigid transform whose source/target frames must exactly match the point sets. It applies the transform explicitly, checks IDs and axis-wise tolerance, and requires review when point or transform evidence is non-confirmed. It does not solve, calibrate, or physically validate the transform and is not structural/fitment approval.
+
+
+## Envelope placement screening
+
+`domain/placement.py` screens an envelope against an explicit bounded volume using a caller-supplied rigid transform. It computes a conservative axis-aligned bounding box from the transformed centred envelope, boundary clearances and an optional required clearance. Frame mismatch, outside-volume and insufficient-clearance outcomes are distinct. A preliminary fit is only geometric screening; orientation is reduced to an AABB, and it does not detect component-to-component collisions, service access, dynamic movement, structural or safety issues. Non-confirmed envelope/transform/volume evidence requires review.

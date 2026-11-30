@@ -31,6 +31,12 @@ from swapmaster.domain.measurement import (
     MeasurementUnit,
     assess_required_measurements,
 )
+from swapmaster.domain.placement import (
+    PackagingVolume,
+    PlacementAssessment,
+    PlacementStatus,
+    assess_envelope_placement,
+)
 from swapmaster.domain.mounting_geometry import (
     MountingGeometryAssessment,
     MountingGeometryStatus,
@@ -47,6 +53,10 @@ from swapmaster.domain.point_registration import (
 
 __all__ = [
     "CoordinateTransform",
+    "PackagingVolume",
+    "PlacementAssessment",
+    "PlacementStatus",
+    "assess_envelope_placement",
     "PointCorrespondence",
     "PointResidual",
     "RegistrationAssessment",
