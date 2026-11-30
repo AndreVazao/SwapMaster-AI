@@ -35,6 +35,7 @@ from swapmaster.domain.mounting_geometry import (
     MountingGeometryAssessment,
     MountingGeometryStatus,
     assess_mounting_geometry,
+    assess_transformed_mounting_geometry,
 )
 from swapmaster.domain.point_registration import (
     PointCorrespondence,
@@ -80,5 +81,6 @@ __all__ = [
     "assess_required_measurements",
     "assess_interface_compatibility",
     "assess_mounting_geometry",
+    "assess_transformed_mounting_geometry",
     "assess_powertrain_candidate",
 ]

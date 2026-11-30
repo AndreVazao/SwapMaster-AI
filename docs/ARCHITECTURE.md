@@ -92,3 +92,8 @@ Interactive 3D review should check packaging, clearances, hole patterns, referen
 ## Measured point registration
 
 `domain/point_registration.py` registers two named frames from explicit point correspondences. It requires at least three unique IDs and a non-collinear source layout, computes a no-scale rigid transform using Davenport quaternion fitting with a pure-Python Jacobi eigensolver, and reports residual per point, RMS and maximum residual. Configurable residual limits determine only geometric fit status. The assessment always requires human review; registration is not datum validation, scan calibration, uncertainty propagation, outlier detection, tolerance certification or engineering approval. No automatic point selection or outlier rejection is performed.
+
+
+## Transformed mounting-point comparison
+
+`assess_transformed_mounting_geometry` compares named mount points using a caller-supplied rigid transform whose source/target frames must exactly match the point sets. It applies the transform explicitly, checks IDs and axis-wise tolerance, and requires review when point or transform evidence is non-confirmed. It does not solve, calibrate, or physically validate the transform and is not structural/fitment approval.

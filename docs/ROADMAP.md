@@ -99,3 +99,11 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Per-point residual, RMS residual and maximum residual reporting
 - [x] Configurable geometric residual thresholds and review-required output
 - [ ] Scan calibration, uncertainty propagation, outlier detection and human datum confirmation
+
+
+## Transformed mount-point comparison
+
+- [x] Apply an explicit frame-matching rigid transform before comparing named mount points
+- [x] Gate positive preliminary geometry match on confirmed point and transform evidence
+- [x] Test frame mismatch, geometry mismatch, missing transform and review-required evidence
+- [ ] Physical datum validation and uncertainty propagation remain future work

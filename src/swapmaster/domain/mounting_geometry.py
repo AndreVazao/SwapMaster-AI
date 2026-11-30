@@ -10,6 +10,7 @@ from enum import StrEnum
 from math import isfinite
 
 from swapmaster.domain.catalog import MountingPoint
+from swapmaster.domain.coordinate_transform import CoordinateTransform
 from swapmaster.domain.evidence import EvidenceLevel
 
 
@@ -46,13 +47,12 @@ def assess_mounting_geometry(
     """
     if not isfinite(tolerance_mm) or tolerance_mm < 0:
         raise ValueError("tolerance_mm must be finite and non-negative.")
-    if source is None or target or common_coordinate_frame is None:
-        if source is None or target is None or not common_coordinate_frame:
-            return MountingGeometryAssessment(
-                MountingGeometryStatus.INSUFFICIENT_DATA,
-                ("Both mounting-point sets and a declared common frame are required.",),
-                tolerance_mm,
-            )
+    if source is None or target is None or not common_coordinate_frame:
+        return MountingGeometryAssessment(
+            MountingGeometryStatus.INSUFFICIENT_DATA,
+            ("Both mounting-point sets and a declared common frame are required.",),
+            tolerance_mm,
+        )
     if not source or not target:
         return MountingGeometryAssessment(
             MountingGeometryStatus.INSUFFICIENT_DATA,
