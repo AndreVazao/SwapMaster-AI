@@ -31,17 +31,17 @@ from swapmaster.domain.measurement import (
     MeasurementUnit,
     assess_required_measurements,
 )
-from swapmaster.domain.placement import (
-    PackagingVolume,
-    PlacementAssessment,
-    PlacementStatus,
-    assess_envelope_placement,
-)
 from swapmaster.domain.mounting_geometry import (
     MountingGeometryAssessment,
     MountingGeometryStatus,
     assess_mounting_geometry,
     assess_transformed_mounting_geometry,
+)
+from swapmaster.domain.placement import (
+    PackagingVolume,
+    PlacementAssessment,
+    PlacementStatus,
+    assess_envelope_placement,
 )
 from swapmaster.domain.point_registration import (
     PointCorrespondence,
