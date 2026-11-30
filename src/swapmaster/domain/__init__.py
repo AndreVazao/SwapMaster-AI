@@ -20,13 +20,6 @@ from swapmaster.domain.compatibility import (
     assess_powertrain_candidate,
 )
 from swapmaster.domain.coordinate_transform import CoordinateTransform
-from swapmaster.domain.point_registration import (
-    PointCorrespondence,
-    PointResidual,
-    RegistrationAssessment,
-    RegistrationStatus,
-    register_measured_points,
-)
 from swapmaster.domain.dimensions import Envelope3D
 from swapmaster.domain.evidence import Evidence, EvidenceLevel
 from swapmaster.domain.fitment import FitmentAssessment, FitmentStatus, assess_envelope
@@ -42,6 +35,13 @@ from swapmaster.domain.mounting_geometry import (
     MountingGeometryAssessment,
     MountingGeometryStatus,
     assess_mounting_geometry,
+)
+from swapmaster.domain.point_registration import (
+    PointCorrespondence,
+    PointResidual,
+    RegistrationAssessment,
+    RegistrationStatus,
+    register_measured_points,
 )
 
 __all__ = [

@@ -43,7 +43,13 @@ def test_registration_reports_noisy_residuals_and_limit_exceedance():
         PointCorrespondence("d", (0.0, 0.0, 10.0), (0.0, 0.0, 10.0), CONFIRMED),
         PointCorrespondence("e", (4.0, 3.0, 2.0), (4.5, 3.0, 2.0), CONFIRMED),
     )
-    result = register_measured_points(points, "raw", "registered", rms_limit_mm=0.01, maximum_limit_mm=0.01)
+    result = register_measured_points(
+        points,
+        "raw",
+        "registered",
+        rms_limit_mm=0.01,
+        maximum_limit_mm=0.01,
+    )
     assert result.status is RegistrationStatus.EXCEEDS_RESIDUAL_LIMITS
     assert len(result.residuals) == 5
     assert result.maximum_residual_mm > 0.01
@@ -53,7 +59,12 @@ def test_minimum_points_and_duplicate_ids_rejected():
     with pytest.raises(ValueError, match="At least three"):
         register_measured_points(pairs_for_transform(((0, 0, 0), (1, 0, 0))), "a", "b")
     points = pairs_for_transform(((0, 0, 0), (10, 0, 0), (0, 10, 0)))
-    duplicate = (*points[:2], PointCorrespondence("P0", points[2].source_mm, points[2].target_mm, CONFIRMED))
+    duplicate = (
+        *points[:2],
+        PointCorrespondence(
+            "P0", points[2].source_mm, points[2].target_mm, CONFIRMED
+        ),
+    )
     with pytest.raises(ValueError, match="unique"):
         register_measured_points(duplicate, "a", "b")
 

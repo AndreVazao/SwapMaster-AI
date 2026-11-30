@@ -200,7 +200,10 @@ def register_measured_points(
         )
     transform = CoordinateTransform(source_frame, target_frame, rotation, translation, evidence)
     residuals = tuple(
-        PointResidual(item.point_id, _norm(_subtract(transform.apply(item.source_mm), item.target_mm)))
+        PointResidual(
+            item.point_id,
+            _norm(_subtract(transform.apply(item.source_mm), item.target_mm)),
+        )
         for item in correspondences
     )
     rms = sqrt(sum(item.residual_mm ** 2 for item in residuals) / count)
