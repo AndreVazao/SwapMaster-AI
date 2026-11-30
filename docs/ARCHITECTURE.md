@@ -117,3 +117,8 @@ Interactive 3D review should check packaging, clearances, hole patterns, referen
 ## Axis-wise clearance uncertainty budgets
 
 Placement and pairwise component screening now accept explicit axis-wise non-negative uncertainty budgets. Placement conservatively reduces each reported boundary clearance by the combined component and packaging-boundary budget; collision screening expands component AABBs by the declared target-frame budget. Missing budgets keep otherwise positive results review-required and report nominal geometry. Angular uncertainty, uncertainty correlations, thermal/dynamic motion and flexible geometry are not propagated. Budgets are inputs, not inferred statistical confidence intervals.
+
+
+## Integrated swap candidate screening
+
+`domain/swap_candidate.py` combines the existing compatibility criteria with aggregate assembly packaging and transformed mounting-point geometry. It requires explicitly placed engine and transmission components identified by catalogue IDs, and their envelopes must match the corresponding catalogue envelopes. The candidate status is incompatible, insufficient-data, engineering-review-required, or preliminary candidate; the compatibility service currently leaves mounting and transmission packaging unassessed, so the positive final state remains gated. Missing transforms, mount data, placement IDs or envelope provenance block a positive outcome.

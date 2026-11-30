@@ -142,3 +142,13 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Conservatively reduce boundary clearances and expand pairwise AABBs
 - [x] Missing uncertainty budgets force review instead of positive clearance approval
 - [ ] Angular uncertainty, correlation, statistical confidence, thermal/dynamic motion and flexible geometry remain unmodelled
+
+
+## Integrated swap-candidate increment
+
+- [x] Combine vehicle/power-unit/transmission compatibility with aggregate installed packaging
+- [x] Require explicit engine/transmission placements by catalogue identifiers
+- [x] Validate placed envelopes against catalogue envelope values
+- [x] Integrate explicit transformed mount-point comparison and separate tolerance parameter
+- [x] Aggregate incompatible/insufficient/review/preliminary states conservatively
+- [ ] Expand catalogue installation datums and vehicle-specific measured mount/packaging datasets; compatibility's structural/mount/transmission criteria remain not fully assessed

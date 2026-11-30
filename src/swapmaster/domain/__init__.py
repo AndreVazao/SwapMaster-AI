@@ -62,9 +62,17 @@ from swapmaster.domain.point_registration import (
     RegistrationStatus,
     register_measured_points,
 )
+from swapmaster.domain.swap_candidate import (
+    SwapCandidateAssessment,
+    SwapCandidateStatus,
+    assess_swap_candidate,
+)
 
 __all__ = [
     "CoordinateTransform",
+    "SwapCandidateAssessment",
+    "SwapCandidateStatus",
+    "assess_swap_candidate",
     "AssemblyPackagingAssessment",
     "AssemblyPackagingStatus",
     "ComponentPlacementResult",
