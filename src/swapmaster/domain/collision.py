@@ -133,7 +133,8 @@ def assess_component_pair(
     reasons = (
         "Collision screening uses conservative transformed axis-aligned bounding boxes.",
         "AABB overlap may report false positives; it does not calculate mesh-level collision.",
-        "Movement, angular uncertainty, thermal growth, service access and safety are not assessed.",
+        "Movement, angular uncertainty, thermal growth, service access and "
+        "safety are not assessed.",
     )
     if all(overlap > 0.0 for overlap in overlaps):
         return CollisionAssessment(
@@ -157,7 +158,11 @@ def assess_component_pair(
             second_bounds,
             distance,
             required_clearance_mm,
-            (*reasons, "Minimum uncertainty-expanded AABB separation is below the requested clearance."),
+            (
+                *reasons,
+                "Minimum uncertainty-expanded AABB separation is below the "
+                "requested clearance.",
+            ),
         )
     evidence_review = (
         first.envelope.evidence.level is not EvidenceLevel.CONFIRMED
@@ -175,7 +180,8 @@ def assess_component_pair(
     uncertainty_note = (
         "Axis-wise uncertainty budgets are supplied and applied to both component bounds."
         if first.uncertainty_budget_mm is not None and second.uncertainty_budget_mm is not None
-        else "One or both component uncertainty budgets are missing; nominal bounds are used and review is required."
+        else "One or both component uncertainty budgets are missing; nominal "
+        "bounds are used and review is required."
     )
     return CollisionAssessment(
         status,
@@ -186,5 +192,10 @@ def assess_component_pair(
         second_bounds,
         distance,
         required_clearance_mm,
-        (*reasons, uncertainty_note, "No AABB interference detected; not a mesh-level or engineering clearance approval."),
+        (
+            *reasons,
+            uncertainty_note,
+            "No AABB interference detected; not mesh-level or engineering "
+            "clearance approval.",
+        ),
     )

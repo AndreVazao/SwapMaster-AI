@@ -79,7 +79,8 @@ def assess_envelope_placement(
             None,
             None,
             required_clearance_mm,
-            ("Envelope, explicit placement transform and available packaging bounds are required.",),
+            ("Envelope, explicit placement transform and available packaging "
+                "bounds are required.",),
         )
     if transform.target_frame != available_volume.frame:
         return PlacementAssessment(
@@ -122,13 +123,14 @@ def assess_envelope_placement(
         bounds[0][2] - available_volume.minimum_mm[2],
         available_volume.maximum_mm[2] - bounds[1][2],
     )
-    uncertainty_complete = (
+    if (
         uncertainty_budget_mm is not None
         and available_volume.boundary_uncertainty_mm is not None
-    )
-    if uncertainty_complete:
+    ):
+        uncertainty_complete = True
         combined = tuple(
-            uncertainty_budget_mm[axis] + available_volume.boundary_uncertainty_mm[axis]
+            uncertainty_budget_mm[axis]
+            + available_volume.boundary_uncertainty_mm[axis]
             for axis in range(3)
         )
         clearances = (
@@ -140,11 +142,13 @@ def assess_envelope_placement(
             nominal_clearances[5] - combined[2],
         )
     else:
+        uncertainty_complete = False
         clearances = nominal_clearances
     reasons = (
         "Envelope is assumed centred on the source-frame origin.",
         "Rotated geometry is screened using a conservative axis-aligned bounding box.",
-        "Angular uncertainty, flexible parts, dynamic movement and thermal growth are not propagated.",
+        "Angular uncertainty, flexible parts, dynamic movement and thermal "
+        "growth are not propagated.",
     )
     if any(value < 0 for value in nominal_clearances):
         return PlacementAssessment(
@@ -188,11 +192,16 @@ def assess_envelope_placement(
         or available_volume.evidence_level is not EvidenceLevel.CONFIRMED
         or not uncertainty_complete
     )
-    status = PlacementStatus.MATCH_REQUIRES_REVIEW if evidence_review else PlacementStatus.PRELIMINARY_FIT
+    status = (
+        PlacementStatus.MATCH_REQUIRES_REVIEW
+        if evidence_review
+        else PlacementStatus.PRELIMINARY_FIT
+    )
     uncertainty_note = (
         "Uncertainty budgets are complete and applied conservatively."
         if uncertainty_complete
-        else "Uncertainty budgets are incomplete; displayed clearances are nominal and review is required."
+        else "Uncertainty budgets are incomplete; displayed clearances are "
+        "nominal and review is required."
     )
     return PlacementAssessment(
         status,
@@ -200,5 +209,9 @@ def assess_envelope_placement(
         bounds,
         clearances,
         required_clearance_mm,
-        (*reasons, uncertainty_note, "Preliminary envelope fit is not engineering or safety approval."),
+        (
+            *reasons,
+            uncertainty_note,
+            "Preliminary envelope fit is not engineering or safety approval.",
+        ),
     )
