@@ -196,18 +196,23 @@ def assess_transformed_mounting_geometry(
         return MountingGeometryAssessment(
             MountingGeometryStatus.MATCH_REQUIRES_REVIEW,
             (
-                "Transformed coordinates compare within tolerance, but transformation or point evidence is not confirmed.",
-                "Human review of source datum, transform provenance and physical registration is required.",
-                "Geometric correspondence does not assess mount loads, strength, fasteners, welds, fatigue or safety.",
+                "Transformed coordinates compare within tolerance, but transformation or point "
+                "evidence is not confirmed.",
+                "Human review of source datum, transform provenance and physical "
+                "registration is required.",
+                "Geometric correspondence does not assess mount loads, strength, fasteners, "
+                "welds, fatigue or safety.",
             ),
             tolerance_mm,
         )
     return MountingGeometryAssessment(
         MountingGeometryStatus.PRELIMINARY_GEOMETRY_MATCH,
         (
-            "Point coordinates compare within tolerance after the explicitly supplied rigid transform.",
+            "Point coordinates compare within tolerance after the explicitly supplied "
+            "rigid transform.",
             "The transform was not solved or physically validated by this assessment.",
-            "Mount design, loads, fasteners, welds, fatigue, dynamic clearances and safety remain unassessed.",
+            "Mount design, loads, fasteners, welds, fatigue, dynamic clearances and "
+            "safety remain unassessed.",
         ),
         tolerance_mm,
     )
