@@ -122,3 +122,8 @@ Placement and pairwise component screening now accept explicit axis-wise non-neg
 ## Integrated swap candidate screening
 
 `domain/swap_candidate.py` combines the existing compatibility criteria with aggregate assembly packaging and transformed mounting-point geometry. It requires explicitly placed engine and transmission components identified by catalogue IDs, and their envelopes must match the corresponding catalogue envelopes. The candidate status is incompatible, insufficient-data, engineering-review-required, or preliminary candidate; the compatibility service currently leaves mounting and transmission packaging unassessed, so the positive final state remains gated. Missing transforms, mount data, placement IDs or envelope provenance block a positive outcome.
+
+
+## Scan CSV import
+
+`domain/scan_import.py` imports strict XYZ CSV data into a named coordinate frame, supports mm/cm/m/in conversion, optional point IDs and scalar or axis-wise uncertainty, and enforces a point-count limit. Header coordinate units must agree with the explicit unit parameter. Missing uncertainty leaves the dataset review-required. Import does not calibrate, register, filter, reject outliers or validate scan accuracy. Only CSV is implemented; PLY/OBJ/STL scan ingestion remains future work.

@@ -152,3 +152,12 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Integrate explicit transformed mount-point comparison and separate tolerance parameter
 - [x] Aggregate incompatible/insufficient/review/preliminary states conservatively
 - [ ] Expand catalogue installation datums and vehicle-specific measured mount/packaging datasets; compatibility's structural/mount/transmission criteria remain not fully assessed
+
+
+## Scan CSV import increment
+
+- [x] Strict XYZ CSV parsing with optional point IDs
+- [x] Explicit mm/cm/m/in conversion and header/unit consistency validation
+- [x] Optional scalar/axis-wise uncertainty import and review gate when absent
+- [x] Finite coordinates, duplicate IDs, malformed rows and point-count limit checks
+- [ ] PLY/OBJ/STL import, scan calibration, frame registration from cloud data, filtering and outlier review remain future work

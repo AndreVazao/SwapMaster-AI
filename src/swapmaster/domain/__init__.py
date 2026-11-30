@@ -62,6 +62,14 @@ from swapmaster.domain.point_registration import (
     RegistrationStatus,
     register_measured_points,
 )
+from swapmaster.domain.scan_import import (
+    ScanDataset,
+    ScanImportError,
+    ScanImportStatus,
+    ScanLengthUnit,
+    ScanPoint,
+    import_scan_csv,
+)
 from swapmaster.domain.swap_candidate import (
     SwapCandidateAssessment,
     SwapCandidateStatus,
@@ -70,6 +78,12 @@ from swapmaster.domain.swap_candidate import (
 
 __all__ = [
     "CoordinateTransform",
+    "ScanDataset",
+    "ScanImportError",
+    "ScanImportStatus",
+    "ScanLengthUnit",
+    "ScanPoint",
+    "import_scan_csv",
     "SwapCandidateAssessment",
     "SwapCandidateStatus",
     "assess_swap_candidate",
