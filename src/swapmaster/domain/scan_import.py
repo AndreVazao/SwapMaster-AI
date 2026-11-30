@@ -5,8 +5,8 @@ import csv
 from dataclasses import dataclass
 from enum import StrEnum
 from io import StringIO
+from collections.abc import Iterator
 from math import isfinite
-from typing import Iterator
 
 from swapmaster.domain.evidence import Evidence, EvidenceLevel
 
