@@ -104,7 +104,7 @@ def assess_swap_candidate(
         or identifier not in component_by_id
         or component_by_id[identifier].envelope != catalogue_envelope
     )
-    reasons = (
+    reasons: tuple[str, ...] = (
         "Candidate screening combines compatibility, installed packaging and "
         "transformed mounting-point geometry.",
         "The engine and transmission require explicit placements by catalogue identifier.",
