@@ -53,7 +53,7 @@ def test_integrated_screen_reports_outside_volume():
 
 def test_integrated_screen_reports_clearance_shortfall():
     result = assess_powertrain_assembly(
-        (component("engine", (40.0, 0.0, 0.0)),),
+        (component("engine", (45.0, 0.0, 0.0)),),
         volume(),
         required_clearance_mm=5.0,
     )
