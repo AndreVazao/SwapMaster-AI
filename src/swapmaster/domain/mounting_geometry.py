@@ -122,3 +122,92 @@ def assess_mounting_geometry(
         ),
         tolerance_mm,
     )
+
+
+
+def assess_transformed_mounting_geometry(
+    source: tuple[MountingPoint, ...] | None,
+    target: tuple[MountingPoint, ...] | None,
+    transform: CoordinateTransform | None,
+    *,
+    tolerance_mm: float = 1.0,
+) -> MountingGeometryAssessment:
+    """Compare point sets after applying an explicit, frame-matching rigid transform.
+
+    This function does not register/solve the transform. The caller must provide
+    measured, reviewed transformation data with source/target frame names matching
+    the two point sets. Axis-wise tolerance and evidence gates remain conservative.
+    """
+    if not isfinite(tolerance_mm) or tolerance_mm < 0:
+        raise ValueError("tolerance_mm must be finite and non-negative.")
+    if source is None or target is None or transform is None:
+        return MountingGeometryAssessment(
+            MountingGeometryStatus.INSUFFICIENT_DATA,
+            ("Source, target and explicit coordinate transform are required.",),
+            tolerance_mm,
+        )
+    if not source or not target:
+        return MountingGeometryAssessment(
+            MountingGeometryStatus.INSUFFICIENT_DATA,
+            ("Both mounting-point sets must contain at least one point.",),
+            tolerance_mm,
+        )
+    source_frames = {point.coordinate_frame for point in source}
+    target_frames = {point.coordinate_frame for point in target}
+    if source_frames != {transform.source_frame} or target_frames != {transform.target_frame}:
+        return MountingGeometryAssessment(
+            MountingGeometryStatus.DATUM_MISMATCH,
+            ("Point-set frames do not match the transform's named source and target frames.",),
+            tolerance_mm,
+        )
+    if len(source) != len(target):
+        return MountingGeometryAssessment(
+            MountingGeometryStatus.POINT_COUNT_MISMATCH,
+            ("Mounting-point set sizes differ.",),
+            tolerance_mm,
+        )
+    source_by_id = {point.identifier: point for point in source}
+    target_by_id = {point.identifier: point for point in target}
+    if source_by_id.keys() != target_by_id.keys():
+        return MountingGeometryAssessment(
+            MountingGeometryStatus.IDENTIFIER_MISMATCH,
+            ("Mounting-point identifiers do not establish complete correspondence.",),
+            tolerance_mm,
+        )
+    for identifier in sorted(source_by_id):
+        first = source_by_id[identifier]
+        second = target_by_id[identifier]
+        transformed = transform.apply((first.x_mm, first.y_mm, first.z_mm))
+        target_coordinates = (second.x_mm, second.y_mm, second.z_mm)
+        if any(
+            abs(a - b) > tolerance_mm
+            for a, b in zip(transformed, target_coordinates, strict=True)
+        ):
+            return MountingGeometryAssessment(
+                MountingGeometryStatus.GEOMETRY_MISMATCH,
+                (f"Transformed mounting point {identifier!r} differs beyond tolerance.",),
+                tolerance_mm,
+            )
+    evidence_review = (
+        transform.evidence.requires_review
+        or any(point.evidence.level is not EvidenceLevel.CONFIRMED for point in source + target)
+    )
+    if evidence_review:
+        return MountingGeometryAssessment(
+            MountingGeometryStatus.MATCH_REQUIRES_REVIEW,
+            (
+                "Transformed coordinates compare within tolerance, but transformation or point evidence is not confirmed.",
+                "Human review of source datum, transform provenance and physical registration is required.",
+                "Geometric correspondence does not assess mount loads, strength, fasteners, welds, fatigue or safety.",
+            ),
+            tolerance_mm,
+        )
+    return MountingGeometryAssessment(
+        MountingGeometryStatus.PRELIMINARY_GEOMETRY_MATCH,
+        (
+            "Point coordinates compare within tolerance after the explicitly supplied rigid transform.",
+            "The transform was not solved or physically validated by this assessment.",
+            "Mount design, loads, fasteners, welds, fatigue, dynamic clearances and safety remain unassessed.",
+        ),
+        tolerance_mm,
+    )
