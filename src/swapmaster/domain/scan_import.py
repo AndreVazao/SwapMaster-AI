@@ -134,7 +134,10 @@ def import_scan_csv(
         x_index = first_names.index("x")
         y_index = first_names.index("y")
         z_index = first_names.index("z")
-        id_index = next((i for i, name in enumerate(first_names) if name in {"id", "point_id"}), None)
+        id_index = next(
+            (i for i, name in enumerate(first_names) if name in {"id", "point_id"}),
+            None,
+        )
         scalar_uncertainty_index = next(
             (i for i, name in enumerate(first_names) if name in {"uncertainty", "sigma", "u"}),
             None,
