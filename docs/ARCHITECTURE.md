@@ -87,3 +87,8 @@ Interactive 3D review should check packaging, clearances, hole patterns, referen
 ## Coordinate transformations
 
 `domain/coordinate_transform.py` provides explicit rigid transforms between named frames. Coordinates and translation use millimetres; rotations are active, right-handed 3x3 matrices applied to column vectors using `p_target = R * p_source + t`. Matrices must be orthonormal with determinant +1. Inversion uses the transpose and translated inverse; composition is allowed only when frame IDs connect. Evidence is retained and review-required evidence is not upgraded. This is not scan registration, best-fit alignment, uncertainty propagation or a physical alignment certification. Callers must establish and document the transform from measured/calibrated data; no automatic transform is inferred.
+
+
+## Measured point registration
+
+`domain/point_registration.py` registers two named frames from explicit point correspondences. It requires at least three unique IDs and a non-collinear source layout, computes a no-scale rigid transform using Davenport quaternion fitting with a pure-Python Jacobi eigensolver, and reports residual per point, RMS and maximum residual. Configurable residual limits determine only geometric fit status. The assessment always requires human review; registration is not datum validation, scan calibration, uncertainty propagation, outlier detection, tolerance certification or engineering approval. No automatic point selection or outlier rejection is performed.

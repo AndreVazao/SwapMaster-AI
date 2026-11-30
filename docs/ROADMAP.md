@@ -89,3 +89,13 @@ The product goal is to support the user from engine/vehicle selection through pr
 ## Mounting-point geometry screening increment
 
 Implemented comparison of two named 3D mounting-point sets only after caller explicitly declares a common registered datum and both sets use that frame. Coordinate tolerance is axis-wise in millimetres. Identifier correspondence is checked but coordinates must also match. Missing data, frame mismatch, point-count/ID mismatch and geometry mismatch are explicit outcomes. Confirmed geometry yields only a preliminary geometry match; non-confirmed evidence forces review. No coordinate transformations, structural/load-path assessment, fastener/weld design or dynamic-clearance checks are implemented.
+
+
+## Measured registration increment
+
+- [x] Explicit point correspondence model with unique IDs, finite coordinates and evidence
+- [x] Pure-Python no-scale rigid registration using quaternion fit
+- [x] Minimum-point, duplicate-ID and collinearity checks
+- [x] Per-point residual, RMS residual and maximum residual reporting
+- [x] Configurable geometric residual thresholds and review-required output
+- [ ] Scan calibration, uncertainty propagation, outlier detection and human datum confirmation
