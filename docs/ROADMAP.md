@@ -125,3 +125,11 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Distinct interference/clearance/review/preliminary-clear states
 - [x] Evidence and frame checks
 - [ ] Mesh-level collision, dynamic clearance, service access and uncertainty propagation
+
+
+## Integrated powertrain packaging increment
+
+- [x] Aggregate engine/gearbox/auxiliary-style placed component envelopes against one explicit bounded vehicle volume
+- [x] Run pairwise AABB collision/clearance checks across all components
+- [x] Conservative aggregate status with missing-data, frame, outside-volume, interference, clearance and evidence gates
+- [ ] Vehicle model integration, datum uncertainty, dynamic movement, service access and component-specific geometry remain future work

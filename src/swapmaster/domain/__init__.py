@@ -1,5 +1,11 @@
 """Core domain models and deterministic engineering rules."""
 
+from swapmaster.domain.assembly_packaging import (
+    AssemblyPackagingAssessment,
+    AssemblyPackagingStatus,
+    ComponentPlacementResult,
+    assess_powertrain_assembly,
+)
 from swapmaster.domain.catalog import (
     InterfaceAssessment,
     InterfaceKind,
@@ -59,6 +65,10 @@ from swapmaster.domain.point_registration import (
 
 __all__ = [
     "CoordinateTransform",
+    "AssemblyPackagingAssessment",
+    "AssemblyPackagingStatus",
+    "ComponentPlacementResult",
+    "assess_powertrain_assembly",
     "CollisionAssessment",
     "CollisionStatus",
     "PlacedComponent",

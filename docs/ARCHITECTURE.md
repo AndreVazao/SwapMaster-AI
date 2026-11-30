@@ -107,3 +107,8 @@ Interactive 3D review should check packaging, clearances, hole patterns, referen
 ## Pairwise component collision screening
 
 `domain/collision.py` compares placed components in a shared assembly frame using conservative transformed AABBs. It distinguishes frame mismatch, interference, insufficient clearance, review-required and preliminary clear. AABB checks can produce false positives and are not mesh-level collision, service-access, dynamic, structural or safety validation. Each component's envelope is centred on its local frame origin and its transform must be explicitly supplied.
+
+
+## Integrated assembly packaging
+
+`domain/assembly_packaging.py` aggregates individual envelope placement checks against an explicit vehicle packaging volume and pairwise placed-component AABB interference checks. It reports frame, outside-volume, interference, clearance, review and preliminary packaged states. Component placements are never inferred/optimised; a preliminary result is only screening and does not prove complete vehicle fit, dynamic clearance, service access, structural adequacy, thermal/electrical safety or legal approval.
