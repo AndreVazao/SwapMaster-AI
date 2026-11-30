@@ -102,3 +102,8 @@ Interactive 3D review should check packaging, clearances, hole patterns, referen
 ## Envelope placement screening
 
 `domain/placement.py` screens an envelope against an explicit bounded volume using a caller-supplied rigid transform. It computes a conservative axis-aligned bounding box from the transformed centred envelope, boundary clearances and an optional required clearance. Frame mismatch, outside-volume and insufficient-clearance outcomes are distinct. A preliminary fit is only geometric screening; orientation is reduced to an AABB, and it does not detect component-to-component collisions, service access, dynamic movement, structural or safety issues. Non-confirmed envelope/transform/volume evidence requires review.
+
+
+## Pairwise component collision screening
+
+`domain/collision.py` compares placed components in a shared assembly frame using conservative transformed AABBs. It distinguishes frame mismatch, interference, insufficient clearance, review-required and preliminary clear. AABB checks can produce false positives and are not mesh-level collision, service-access, dynamic, structural or safety validation. Each component's envelope is centred on its local frame origin and its transform must be explicitly supplied.

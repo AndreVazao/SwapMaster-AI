@@ -116,3 +116,12 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Report six boundary clearances and distinguish outside-volume from clearance-shortfall
 - [x] Evidence and frame gates, with review-required result for non-confirmed inputs
 - [ ] Multi-component collision, service-access, dynamic movement and uncertainty checks
+
+
+## Pairwise placed-component screening
+
+- [x] Explicit placed component records with named transforms into a common frame
+- [x] Pairwise conservative AABB interference and Euclidean separation screening
+- [x] Distinct interference/clearance/review/preliminary-clear states
+- [x] Evidence and frame checks
+- [ ] Mesh-level collision, dynamic clearance, service access and uncertainty propagation

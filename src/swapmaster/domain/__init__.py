@@ -12,6 +12,12 @@ from swapmaster.domain.catalog import (
     VehiclePlatform,
     assess_interface_compatibility,
 )
+from swapmaster.domain.collision import (
+    CollisionAssessment,
+    CollisionStatus,
+    PlacedComponent,
+    assess_component_pair,
+)
 from swapmaster.domain.compatibility import (
     CompatibilityAssessment,
     CompatibilityStatus,
@@ -53,6 +59,10 @@ from swapmaster.domain.point_registration import (
 
 __all__ = [
     "CoordinateTransform",
+    "CollisionAssessment",
+    "CollisionStatus",
+    "PlacedComponent",
+    "assess_component_pair",
     "PackagingVolume",
     "PlacementAssessment",
     "PlacementStatus",
