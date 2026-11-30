@@ -1,8 +1,8 @@
 """Strict CSV point-cloud import with explicit frame, unit and uncertainty metadata."""
 from __future__ import annotations
 
-from collections.abc import Iterator
 import csv
+from collections.abc import Iterator
 from dataclasses import dataclass
 from enum import StrEnum
 from io import StringIO
