@@ -103,8 +103,10 @@ def calibrate_scan_scale(
         *dataset.notes,
         "Uniform scan scale calibrated from explicit known reference lengths.",
         "Coordinates scaled about the declared calibration origin.",
-        "Uncertainty combines scaled input uncertainty with a conservative scale-spread contribution.",
-        "Calibration remains review-required; reference traceability and scan acquisition accuracy are not certified.",
+        "Uncertainty combines scaled input uncertainty with a conservative "
+        "scale-spread contribution.",
+        "Calibration remains review-required; reference traceability and scan "
+        "acquisition accuracy are not certified.",
     )
     calibrated_dataset = replace(
         dataset,
@@ -122,7 +124,9 @@ def calibrate_scan_scale(
         (
             "At least two explicit reference lengths estimate one uniform scale.",
             "Scale disagreement is checked against the configured relative deviation limit.",
-            "Human verification of reference traceability, acquisition method and physical datum is required.",
-            "No rotation, translation, non-uniform distortion, mesh repair or outlier rejection is performed.",
+            "Human verification of reference traceability, acquisition method and "
+            "physical datum is required.",
+            "No rotation, translation, non-uniform distortion, mesh repair or "
+            "outlier rejection is performed.",
         ),
     )
