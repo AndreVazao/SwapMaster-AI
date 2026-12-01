@@ -62,6 +62,11 @@ from swapmaster.domain.point_registration import (
     RegistrationStatus,
     register_measured_points,
 )
+from swapmaster.domain.scan_calibration import (
+    ScanCalibrationResult,
+    ScanScaleReference,
+    calibrate_scan_scale,
+)
 from swapmaster.domain.scan_import import (
     ScanDataset,
     ScanImportError,
@@ -78,6 +83,9 @@ from swapmaster.domain.swap_candidate import (
 
 __all__ = [
     "CoordinateTransform",
+    "ScanCalibrationResult",
+    "ScanScaleReference",
+    "calibrate_scan_scale",
     "ScanDataset",
     "ScanImportError",
     "ScanImportStatus",

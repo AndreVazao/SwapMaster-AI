@@ -169,3 +169,13 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Skip blank lines while preserving reader line numbers
 - [x] Validate coordinate and uncertainty header unit consistency
 - [ ] File-backed streaming, progress/cancellation, PLY/OBJ/STL, calibration and scan alignment remain future work
+
+
+## Scan scale calibration increment
+
+- [x] Calibrate a uniform point-cloud scale from at least two explicit known reference lengths
+- [x] Require unique point pairs, existing point IDs and non-zero measured lengths
+- [x] Enforce a configurable maximum relative disagreement between reference-derived scale factors
+- [x] Apply scale about an explicit origin and propagate available point uncertainty conservatively
+- [x] Keep calibrated datasets review-required; no metrology certification
+- [ ] Rotation/translation registration, uncertainty model validation, outlier review and file-backed streaming remain future work
