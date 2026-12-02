@@ -137,3 +137,8 @@ The CSV importer now processes records incrementally rather than materializing a
 ## Scan scale calibration
 
 `domain/scan_calibration.py` applies one uniform scale to an imported point cloud using at least two explicit known reference lengths and a caller-declared origin. It reports each derived scale factor and maximum relative disagreement, rejects missing/duplicate/zero/inconsistent references, and propagates existing axis-wise uncertainty with a conservative scale-spread contribution. The result always remains review-required. It does not calibrate rotation/translation, correct non-uniform distortion, certify the reference artefact, register scan frames, filter outliers or validate physical acquisition accuracy.
+
+
+## Applying registration to scan datasets
+
+`domain/scan_registration.py` applies a rigid transform fitted from explicit point correspondences to every imported scan point. It requires correspondence IDs to exist in the dataset and source coordinates to match exactly, preventing stale or mismatched reference pairs. Point IDs are preserved, the target frame is explicit, and axis-wise uncertainty is conservatively propagated with the absolute rotation matrix. The dataset always remains review-required and records RMS/maximum residuals. This does not validate physical datums, certify scan accuracy, correct scale, reject outliers or establish engineering approval.

@@ -179,3 +179,13 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Apply scale about an explicit origin and propagate available point uncertainty conservatively
 - [x] Keep calibrated datasets review-required; no metrology certification
 - [ ] Rotation/translation registration, uncertainty model validation, outlier review and file-backed streaming remain future work
+
+
+## Applying frame registration to scan datasets
+
+- [x] Apply an explicit no-scale rigid transform to every imported point
+- [x] Require exact ID and source-coordinate matches for registration correspondences
+- [x] Preserve point identifiers and set the explicit target frame
+- [x] Propagate axis-wise uncertainty conservatively through the absolute rotation matrix
+- [x] Record fit residuals and retain mandatory engineering review
+- [ ] Physical datum confirmation, uncertainty correlation, outlier review and scan accuracy validation remain future work
