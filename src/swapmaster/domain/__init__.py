@@ -67,7 +67,6 @@ from swapmaster.domain.scan_calibration import (
     ScanScaleReference,
     calibrate_scan_scale,
 )
-from swapmaster.domain.scan_registration import ScanRegistrationResult, register_scan_dataset
 from swapmaster.domain.scan_import import (
     ScanDataset,
     ScanImportError,
@@ -76,6 +75,7 @@ from swapmaster.domain.scan_import import (
     ScanPoint,
     import_scan_csv,
 )
+from swapmaster.domain.scan_registration import ScanRegistrationResult, register_scan_dataset
 from swapmaster.domain.swap_candidate import (
     SwapCandidateAssessment,
     SwapCandidateStatus,
