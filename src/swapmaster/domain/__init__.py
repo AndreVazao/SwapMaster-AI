@@ -43,7 +43,7 @@ from swapmaster.domain.measurement import (
     MeasurementUnit,
     assess_required_measurements,
 )
-from swapmaster.domain.mounting_geometry import (
+from swapmaster.domain.mesh_import import (\n    MeshDataset,\n    MeshImportError,\n    import_ascii_ply_mesh,\n    import_obj_mesh,\n)\nfrom swapmaster.domain.mounting_geometry import (
     MountingGeometryAssessment,
     MountingGeometryStatus,
     assess_mounting_geometry,
@@ -133,7 +133,7 @@ __all__ = [
     "MeasurementHistory",
     "MeasurementUnit",
     "MechanicalInterface",
-    "MountingGeometryAssessment",
+    "MeshDataset",\n    "MeshImportError",\n    "import_ascii_ply_mesh",\n    "import_obj_mesh",\n    "MountingGeometryAssessment",
     "MountingGeometryStatus",
     "MountingPoint",
     "PowerUnit",

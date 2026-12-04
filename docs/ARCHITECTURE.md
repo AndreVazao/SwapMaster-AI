@@ -142,3 +142,8 @@ The CSV importer now processes records incrementally rather than materializing a
 ## Applying registration to scan datasets
 
 `domain/scan_registration.py` applies a rigid transform fitted from explicit point correspondences to every imported scan point. It requires correspondence IDs to exist in the dataset and source coordinates to match exactly, preventing stale or mismatched reference pairs. Point IDs are preserved, the target frame is explicit, and axis-wise uncertainty is conservatively propagated with the absolute rotation matrix. The dataset always remains review-required and records RMS/maximum residuals. This does not validate physical datums, certify scan accuracy, correct scale, reject outliers or establish engineering approval.
+
+
+## Polygon mesh import boundary
+
+`domain/mesh_import.py` imports ASCII PLY 1.0 and Wavefront OBJ vertices and polygon faces. Units are explicit and converted to millimetres; every dataset names its coordinate frame. Parsers enforce vertex/face count limits, finite coordinates, face cardinality and valid topology indices. OBJ negative indices and slash-form references are supported. PLY binary encoding is deliberately rejected. Normals, materials and textures are not retained, and no mesh repair, watertightness/manifold analysis, scale calibration or metrology certification is performed. Imported meshes remain engineering-review inputs, not manufacturing-ready geometry.

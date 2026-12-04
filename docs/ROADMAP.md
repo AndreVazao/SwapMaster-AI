@@ -189,3 +189,12 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Propagate axis-wise uncertainty conservatively through the absolute rotation matrix
 - [x] Record fit residuals and retain mandatory engineering review
 - [ ] Physical datum confirmation, uncertainty correlation, outlier review and scan accuracy validation remain future work
+
+
+## Initial polygon mesh import
+
+- [x] Import ASCII PLY vertices and polygon faces with explicit units and coordinate frame
+- [x] Import OBJ vertices, polygon faces, negative indices and slash-form face references
+- [x] Validate finite coordinates, topology indices, face cardinality and configured vertex/face limits
+- [x] Preserve polygon faces and record provenance/engineering-review limitations
+- [ ] Binary PLY, normals/materials, mesh repair, watertight/manifold checks and file-backed streaming remain future work
