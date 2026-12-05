@@ -160,7 +160,7 @@ def import_ascii_ply_mesh(
                     raise MeshImportError("PLY vertex properties must be scalar.")
                 vertex_properties.append(parts[2])
             elif current_element == "face" and len(parts) == 5 and parts[1] == "list":
-                if parts[3] in {"vertex_indices", "vertex_index"}:
+                if parts[4] in {"vertex_indices", "vertex_index"}:
                     face_index_property = True
         elif parts[0] == "end_header":
             end_header = index
