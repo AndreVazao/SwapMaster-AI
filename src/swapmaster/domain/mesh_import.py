@@ -6,7 +6,7 @@ from math import isfinite
 from typing import TypeAlias, cast
 
 from swapmaster.domain.evidence import Evidence, EvidenceLevel
-from swapmaster.domain.scan_import import ScanLengthUnit, _UNIT_TO_MM
+from swapmaster.domain.scan_import import _UNIT_TO_MM, ScanLengthUnit
 
 Face: TypeAlias = tuple[int, ...]
 Vector3: TypeAlias = tuple[float, float, float]
@@ -235,7 +235,8 @@ def _dataset(
         (
             "Coordinates are stored in millimetres in an explicit named frame.",
             "Polygon faces are preserved; normals, materials and texture data are not imported.",
-            "No mesh repair, watertightness, manifold, scale calibration or metrology validation is performed.",
+            "No mesh repair, watertightness, manifold, scale calibration or metrology "
+            "validation is performed.",
             "Engineering review remains mandatory before design or manufacturing use.",
         ),
     )
