@@ -1,6 +1,5 @@
 """Tests for bounded ASCII PLY and OBJ mesh import."""
 import pytest
-
 from swapmaster.domain.mesh_import import (
     MeshImportError,
     import_ascii_ply_mesh,
