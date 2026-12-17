@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import isfinite
-from typing import TypeAlias, cast
+from typing import TypeAlias
 
 from swapmaster.domain.evidence import Evidence, EvidenceLevel
 from swapmaster.domain.scan_import import _UNIT_TO_MM, ScanLengthUnit
@@ -53,7 +53,7 @@ def _coordinate(parts: list[str], line: int, factor: float) -> Vector3:
         raise MeshImportError(f"Line {line}: invalid vertex coordinate.") from exc
     if len(values) != 3 or not all(isfinite(value) for value in values):
         raise MeshImportError(f"Line {line}: vertex coordinates must be finite.")
-    return cast(Vector3, values)
+    return (values[0], values[1], values[2])
 
 
 def _face(indices: list[int], vertex_count: int, line: int) -> Face:

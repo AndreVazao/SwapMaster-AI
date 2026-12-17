@@ -7,7 +7,8 @@
 - `domain/fitment.py`: conservative bounding-box comparison.
 - `domain/catalog.py`: immutable records for vehicle platforms, propulsion units, transmissions, mounting points and named interfaces; deterministic interface-identity assessment.
 - `domain/measurement.py`: field-level values with explicit units, evidence, absolute uncertainty and immutable revision history; required-data readiness gate.
-- `infrastructure/persistence/sqlite.py`: SQLite schema migration v1, append-only measurement repository, consistent backup, validated atomic restore and all-or-nothing history import.\n- `infrastructure/persistence/measurement_json.py`: strict schema-v1 JSON export/import with deterministic ordering, duplicate-key rejection and domain-model validation.
+- `infrastructure/persistence/sqlite.py`: SQLite schema migration v1, append-only measurement repository, consistent backup, validated atomic restore and all-or-nothing history import.
+- `infrastructure/persistence/measurement_json.py`: strict schema-v1 JSON export/import with deterministic ordering, duplicate-key rejection and domain-model validation.
 
 The domain layer has no GUI, network, database, CAD, or AI dependency. Infrastructure adapts persistence to domain records.
 
@@ -16,7 +17,7 @@ The domain layer has no GUI, network, database, CAD, or AI dependency. Infrastru
 - Envelope and mounting-point dimensions are expressed in millimetres.
 - Mass is kilograms, power is kilowatts, and torque is newton-metres.
 - Measurement units are explicit and never silently converted.
-- Mounting-point coordinates must name their coordinate frame. Transformations between frames are not yet implemented.
+- Mounting-point coordinates must name their coordinate frame. Explicit rigid transformations between named frames and measured point registration are implemented (see below); no transform is inferred automatically.
 - Catalogue-level evidence is retained for backward compatibility; new measurement workflows should use field-level `EngineeringDatum` records.
 
 ## Measurement provenance and revision history
@@ -33,7 +34,11 @@ SQLite is the initial local persistence adapter. Schema migrations are versioned
 
 A matching interface kind and identifier is only a preliminary identity match. It does not establish dimensional interchangeability, tolerances, bolt pattern, material suitability, load capacity, fastener specification, alignment, or safety. A positive result must never be treated as a fitment approval.
 
-## Application service boundary\n\n`application/measurement_service.py` exposes measurement recording, history retrieval, readiness assessment and JSON import/export through a repository protocol. The desktop presentation should call this service rather than SQLite directly. Domain validation remains authoritative; repository conflicts are surfaced to the caller and import is all-or-nothing.\n\n## Planned boundaries
+## Application service boundary
+
+`application/measurement_service.py` exposes measurement recording, history retrieval, readiness assessment and JSON import/export through a repository protocol. The desktop presentation should call this service rather than SQLite directly. Domain validation remains authoritative; repository conflicts are surfaced to the caller and import is all-or-nothing.
+
+## Planned boundaries
 
 1. **Presentation** — desktop UI, localization, workflows and accessibility.
 2. **Application services** — use cases, orchestration, approvals and audit events.
@@ -52,7 +57,7 @@ AI can propose research, data changes, calculations to review, or code changes. 
 
 ## CAD and scanning roadmap
 
-3D scanning and CAD generation are not implemented. Future work must preserve coordinate systems, scale calibration, reference points, uncertainty, source meshes, and review history. Generated parts must be marked NOT FOR MANUFACTURE until independent engineering validation.
+Scan CSV import, scale calibration, frame registration and ASCII PLY/OBJ mesh import are implemented as engineering-review inputs (see below). CAD generation, a 3D viewer and manufacturing exports are not implemented. Future work must preserve coordinate systems, scale calibration, reference points, uncertainty, source meshes, and review history. Generated parts must be marked NOT FOR MANUFACTURE until independent engineering validation.
 
 
 ### Compatibility screening
@@ -126,7 +131,7 @@ Placement and pairwise component screening now accept explicit axis-wise non-neg
 
 ## Scan CSV import
 
-`domain/scan_import.py` imports strict XYZ CSV data into a named coordinate frame, supports mm/cm/m/in conversion, optional point IDs and scalar or axis-wise uncertainty, and enforces a point-count limit. Header coordinate units must agree with the explicit unit parameter. Missing uncertainty leaves the dataset review-required. Import does not calibrate, register, filter, reject outliers or validate scan accuracy. Only CSV is implemented; PLY/OBJ/STL scan ingestion remains future work.
+`domain/scan_import.py` imports strict XYZ CSV data into a named coordinate frame, supports mm/cm/m/in conversion, optional point IDs and scalar or axis-wise uncertainty, and enforces a point-count limit. Header coordinate units must agree with the explicit unit parameter. Missing uncertainty leaves the dataset review-required. Import does not calibrate, register, filter, reject outliers or validate scan accuracy. CSV point-cloud import is implemented here; ASCII PLY/OBJ polygon mesh import is implemented in `domain/mesh_import.py`. STL ingestion remains future work.
 
 
 ## Streaming scan import

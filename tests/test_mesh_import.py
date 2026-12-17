@@ -9,7 +9,6 @@ from swapmaster.domain.mesh_import import (
 )
 from swapmaster.domain.scan_import import ScanLengthUnit
 
-
 OBJ = """
 # simple tetrahedron
 v 0 0 0

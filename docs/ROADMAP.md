@@ -20,10 +20,11 @@ This roadmap is directional. An item is complete only when code, tests, document
 - [x] Strict versioned JSON export/import for measurement histories (schema v1, transactional no-overwrite import)
 
 ## Engineering workflows
-- [x] Initial application service for measurement recording, readiness and JSON interchange\n- [ ] Vehicle and powertrain catalogue with source traceability
+- [x] Initial application service for measurement recording, readiness and JSON interchange
+- [ ] Vehicle and powertrain catalogue with source traceability
 - [ ] Multi-constraint packaging and interface checks
 - [ ] EV conversion planning and high-voltage safety checklist
-- [ ] Measurement and 3D scan import workflow
+- [ ] Measurement and 3D scan import workflow in the desktop UI (domain import, calibration and registration increments are implemented below)
 - [ ] CAD adapter and preliminary parametric outputs
 - [ ] Engineering review, sign-off and audit trail
 
@@ -72,9 +73,10 @@ The product goal is to support the user from engine/vehicle selection through pr
 7. Package outputs with revision, provenance, validation report and human approval record.
 
 ### Roadmap status
-- [x] Conservative mounting-point set comparison (same explicitly registered datum; no transforms inferred)\n- [x] Explicit rigid coordinate transforms between named frames; measured registration workflow remains pending
-- [ ] Installed powertrain placement / packaging model
-- [ ] 3D scan/mesh import, scale calibration and datum registration
+- [x] Conservative mounting-point set comparison (same explicitly registered datum; no transforms inferred)
+- [x] Explicit rigid coordinate transforms between named frames; measured registration is implemented in a later increment below
+- [x] Installed powertrain placement / packaging screening model (envelope/AABB level; see increments below)
+- [x] 3D scan/mesh import, scale calibration and datum registration (CSV point clouds, ASCII PLY/OBJ meshes; review-required, see increments below)
 - [ ] CAD backend selection and parametric model abstraction
 - [ ] Parametric mount and adapter/bellhousing templates
 - [ ] Interactive 3D assembly viewer and interference checks
@@ -160,7 +162,7 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Explicit mm/cm/m/in conversion and header/unit consistency validation
 - [x] Optional scalar/axis-wise uncertainty import and review gate when absent
 - [x] Finite coordinates, duplicate IDs, malformed rows and point-count limit checks
-- [ ] PLY/OBJ/STL import, scan calibration, frame registration from cloud data, filtering and outlier review remain future work
+- [ ] STL import, filtering and outlier review remain future work (PLY/OBJ import, scan calibration and frame registration were implemented in later increments below)
 
 
 ## Scan importer scale increment
@@ -168,7 +170,7 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Incremental CSV row parsing to avoid an intermediate full-row list
 - [x] Skip blank lines while preserving reader line numbers
 - [x] Validate coordinate and uncertainty header unit consistency
-- [ ] File-backed streaming, progress/cancellation, PLY/OBJ/STL, calibration and scan alignment remain future work
+- [ ] File-backed streaming, progress/cancellation and STL import remain future work (PLY/OBJ import, calibration and scan alignment were implemented in later increments below)
 
 
 ## Scan scale calibration increment
