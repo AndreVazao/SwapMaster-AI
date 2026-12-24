@@ -61,7 +61,6 @@ from swapmaster.domain.placement import (
     PlacementStatus,
     assess_envelope_placement,
 )
-from swapmaster.domain.project import SwapProject
 from swapmaster.domain.point_registration import (
     PointCorrespondence,
     PointResidual,
@@ -69,6 +68,7 @@ from swapmaster.domain.point_registration import (
     RegistrationStatus,
     register_measured_points,
 )
+from swapmaster.domain.project import SwapProject
 from swapmaster.domain.scan_calibration import (
     ScanCalibrationResult,
     ScanScaleReference,

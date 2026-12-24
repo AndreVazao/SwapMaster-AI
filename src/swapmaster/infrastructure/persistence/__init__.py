@@ -8,12 +8,12 @@ from swapmaster.infrastructure.persistence.project_json import (
     export_swap_projects,
     import_swap_projects,
 )
-from swapmaster.infrastructure.persistence.sqlite_projects import SQLiteSwapProjectRepository
 from swapmaster.infrastructure.persistence.sqlite import (
     RepositoryConflictError,
     SQLiteDatabase,
     SQLiteMeasurementRepository,
 )
+from swapmaster.infrastructure.persistence.sqlite_projects import SQLiteSwapProjectRepository
 
 __all__ = [
     "SQLiteSwapProjectRepository",

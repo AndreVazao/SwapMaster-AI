@@ -56,7 +56,7 @@ def make_service(tmp_path):
 
 
 def test_project_create_reopen_and_preserve_nested_evidence_and_unknowns(tmp_path):
-    database, repository, service = make_service(tmp_path)
+    database, _, service = make_service(tmp_path)
     original = make_project()
     service.create(original)
     database.close()
