@@ -23,7 +23,7 @@ class RepositoryConflictError(RuntimeError):
 class SQLiteDatabase:
     """Owns a SQLite connection and applies ordered schema migrations on open."""
 
-    CURRENT_SCHEMA_VERSION = 1
+    CURRENT_SCHEMA_VERSION = 2
 
     def __init__(self, path: str | Path) -> None:
         self.path = str(path)
@@ -67,6 +67,9 @@ class SQLiteDatabase:
                 )
             if version == 0:
                 self._apply_v1()
+                version = 1
+            if version == 1:
+                self._apply_v2()
 
     def _apply_v1(self) -> None:
         connection = self.connection
@@ -122,6 +125,29 @@ class SQLiteDatabase:
             (1, datetime.now(UTC).isoformat()),
         )
         connection.execute("PRAGMA user_version = 1")
+
+
+    def _apply_v2(self) -> None:
+        """Add project storage without changing existing measurement records."""
+        self.connection.execute(
+            """
+            CREATE TABLE swap_projects (
+                project_id TEXT PRIMARY KEY NOT NULL,
+                name TEXT NOT NULL CHECK (length(trim(name)) > 0),
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                payload TEXT NOT NULL
+            )
+            """
+        )
+        self.connection.execute(
+            "CREATE INDEX idx_swap_projects_updated ON swap_projects (updated_at DESC, project_id)"
+        )
+        self.connection.execute(
+            "INSERT INTO schema_migrations (version, applied_at) VALUES (?, ?)",
+            (2, datetime.now(UTC).isoformat()),
+        )
+        self.connection.execute("PRAGMA user_version = 2")
 
 
     def backup_to(self, destination: str | Path) -> Path:
@@ -208,10 +234,10 @@ class SQLiteDatabase:
             raise sqlite3.DatabaseError("SQLite integrity_check failed.")
         version_row = connection.execute("PRAGMA user_version").fetchone()
         version = int(version_row[0]) if version_row is not None else -1
-        if version != cls.CURRENT_SCHEMA_VERSION:
+        if version < 1 or version > cls.CURRENT_SCHEMA_VERSION:
             raise RuntimeError(
                 f"Unsupported database schema {version}; "
-                f"expected {cls.CURRENT_SCHEMA_VERSION}."
+                f"supported versions are 1..{cls.CURRENT_SCHEMA_VERSION}."
             )
         try:
             migration = connection.execute(
@@ -222,6 +248,15 @@ class SQLiteDatabase:
         versions = tuple(int(row[0]) for row in migration)
         if versions != tuple(range(1, version + 1)):
             raise RuntimeError("Database migration history does not match user_version.")
+        if version >= 2:
+            tables = {
+                str(row[0])
+                for row in connection.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table'"
+                ).fetchall()
+            }
+            if "swap_projects" not in tables:
+                raise RuntimeError("Project table is missing from schema version 2.")
 
     def close(self) -> None:
         """Close the managed connection once."""

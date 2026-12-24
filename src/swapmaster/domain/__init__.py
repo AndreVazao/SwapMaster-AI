@@ -61,6 +61,7 @@ from swapmaster.domain.placement import (
     PlacementStatus,
     assess_envelope_placement,
 )
+from swapmaster.domain.project import SwapProject
 from swapmaster.domain.point_registration import (
     PointCorrespondence,
     PointResidual,
@@ -89,6 +90,7 @@ from swapmaster.domain.swap_candidate import (
 )
 
 __all__ = [
+    "SwapProject",
     "CoordinateTransform",
     "ScanCalibrationResult",
     "ScanScaleReference",

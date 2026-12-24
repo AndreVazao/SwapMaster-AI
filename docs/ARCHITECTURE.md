@@ -152,3 +152,10 @@ The CSV importer now processes records incrementally rather than materializing a
 ## Polygon mesh import boundary
 
 `domain/mesh_import.py` imports ASCII PLY 1.0 and Wavefront OBJ vertices and polygon faces. Units are explicit and converted to millimetres; every dataset names its coordinate frame. Parsers enforce vertex/face count limits, finite coordinates, face cardinality and valid topology indices. OBJ negative indices and slash-form references are supported. PLY binary encoding is deliberately rejected. Normals, materials and textures are not retained, and no mesh repair, watertightness/manifold analysis, scale calibration or metrology certification is performed. Imported meshes remain engineering-review inputs, not manufacturing-ready geometry.
+
+
+## Swap-project persistence (phase 1)
+
+The `domain/project.py` `SwapProject` record groups optional vehicle, power-unit and transmission catalogue records, notes, stable measurement field-path references, an identifier, and timezone-aware creation/update timestamps. Missing vehicle or powertrain records are valid and remain absent; no values or evidence are inferred. Existing nested evidence, envelopes, interfaces and mounting-point records are serialized as complete domain values.
+
+`application/swap_project_service.py` exposes create, get, list, update and deterministic JSON interchange through a repository protocol. The UI must use this service rather than SQLite directly. `SQLiteSwapProjectRepository` stores canonical schema-v1 project JSON in SQLite. Database migration v2 adds the project table while retaining measurement migration v1 and its records. Create/import collisions are explicit conflicts; import batches are transactional and never overwrite. The existing SQLite backup/validated restore workflow includes projects after migration v2. JSON import validates the complete document before storage and rejects duplicate keys, unsupported versions and malformed nested records.

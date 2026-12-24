@@ -37,12 +37,12 @@ def make_datum(
 def test_database_applies_v1_migration_and_is_idempotent(tmp_path) -> None:
     database_path = tmp_path / "data" / "swapmaster.sqlite"
     database = SQLiteDatabase(database_path)
-    assert database.schema_version == 1
+    assert database.schema_version == 2
     database.migrate()
     assert database.schema_version == 1
     database.close()
     reopened = SQLiteDatabase(database_path)
-    assert reopened.schema_version == 1
+    assert reopened.schema_version == 2
     reopened.close()
 
 

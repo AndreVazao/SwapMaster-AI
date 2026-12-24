@@ -21,6 +21,7 @@ This roadmap is directional. An item is complete only when code, tests, document
 
 ## Engineering workflows
 - [x] Initial application service for measurement recording, readiness and JSON interchange
+- [x] Phase 1 swap-project persistence: optional vehicle/powertrain records, measurement field-path links, notes, timezone-aware timestamps, transactional SQLite migration v2, service layer and deterministic conflict-safe JSON interchange
 - [ ] Vehicle and powertrain catalogue with source traceability
 - [ ] Multi-constraint packaging and interface checks
 - [ ] EV conversion planning and high-voltage safety checklist
@@ -200,3 +201,14 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Validate finite coordinates, topology indices, face cardinality and configured vertex/face limits
 - [x] Preserve polygon faces and record provenance/engineering-review limitations
 - [ ] Binary PLY, normals/materials, mesh repair, watertight/manifold checks and file-backed streaming remain future work
+
+
+## First usable product — Phase 1: swap-project persistence
+
+- [x] Create, list, open and update local swap projects through an application service.
+- [x] Persist optional vehicle, power-unit and transmission domain records without filling unknown data.
+- [x] Preserve nested evidence, interfaces, envelopes, mounting points and measurement field-path references.
+- [x] Add SQLite migration v2 without replacing measurement schema/data; reuse online backup and validated restore.
+- [x] Deterministic strict JSON export/import with explicit conflict errors and atomic no-overwrite imports.
+- [ ] User end-to-end verification on the target Windows machine.
+- [ ] Phase 2 desktop main screen and PT-PT vehicle/engine/gearbox registration.
