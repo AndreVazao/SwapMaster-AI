@@ -68,7 +68,12 @@ def _optional_number(value: object, label: str) -> float | None:
 
 
 def _evidence_to_dict(item: Evidence) -> dict[str, object]:
-    return {"level": item.level.value, "source": item.source, "method": item.method, "notes": item.notes}
+    return {
+        "level": item.level.value,
+        "source": item.source,
+        "method": item.method,
+        "notes": item.notes,
+    }
 
 
 def _evidence_from_dict(value: object, label: str) -> Evidence:
@@ -103,7 +108,11 @@ def _envelope_from_dict(value: object, label: str) -> Envelope3D | None:
 
 
 def _interface_to_dict(item: MechanicalInterface) -> dict[str, object]:
-    return {"kind": item.kind.value, "identifier": item.identifier, "evidence": _evidence_to_dict(item.evidence)}
+    return {
+        "kind": item.kind.value,
+        "identifier": item.identifier,
+        "evidence": _evidence_to_dict(item.evidence),
+    }
 
 
 def _interface_from_dict(value: object, label: str) -> MechanicalInterface:
@@ -118,7 +127,10 @@ def _interface_from_dict(value: object, label: str) -> MechanicalInterface:
 def _interfaces_from_dict(value: object, label: str) -> tuple[MechanicalInterface, ...]:
     if not isinstance(value, list):
         raise ValueError(f"{label} must be an array.")
-    return tuple(_interface_from_dict(item, f"{label}[{index}]") for index, item in enumerate(value))
+    return tuple(
+        _interface_from_dict(item, f"{label}[{index}]")
+        for index, item in enumerate(value)
+    )
 
 
 def _vehicle_to_dict(item: VehiclePlatform | None) -> object:
@@ -250,7 +262,10 @@ def export_swap_projects(projects: tuple[SwapProject, ...] | list[SwapProject]) 
         raise ValueError("Export contains duplicate project identifiers.")
     document = {"format": FORMAT_NAME, "schema_version": SCHEMA_VERSION,
                 "projects": [_project_to_dict(item) for item in ordered]}
-    return json.dumps(document, ensure_ascii=False, allow_nan=False, indent=2, sort_keys=True) + "\n"
+    encoded = json.dumps(
+        document, ensure_ascii=False, allow_nan=False, indent=2, sort_keys=True
+    )
+    return encoded + "\n"
 
 
 def import_swap_projects(payload: str) -> tuple[SwapProject, ...]:
@@ -264,7 +279,9 @@ def import_swap_projects(payload: str) -> tuple[SwapProject, ...]:
         if root["format"] != FORMAT_NAME:
             raise ValueError("Unrecognized swap project export format.")
         if type(root["schema_version"]) is not int or root["schema_version"] != SCHEMA_VERSION:
-            raise ValueError(f"Unsupported swap project schema version: {root['schema_version']!r}.")
+            raise ValueError(
+                f"Unsupported swap project schema version: {root['schema_version']!r}."
+            )
         raw_projects = root["projects"]
         if not isinstance(raw_projects, list):
             raise ValueError("projects must be an array.")
