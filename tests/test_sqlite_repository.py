@@ -37,12 +37,12 @@ def make_datum(
 def test_database_applies_v1_migration_and_is_idempotent(tmp_path) -> None:
     database_path = tmp_path / "data" / "swapmaster.sqlite"
     database = SQLiteDatabase(database_path)
-    assert database.schema_version == 1
+    assert database.schema_version == 2
     database.migrate()
-    assert database.schema_version == 1
+    assert database.schema_version == 2
     database.close()
     reopened = SQLiteDatabase(database_path)
-    assert reopened.schema_version == 1
+    assert reopened.schema_version == 2
     reopened.close()
 
 
@@ -262,3 +262,26 @@ def test_repository_import_rejects_duplicate_and_empty_batches() -> None:
         repository.import_histories((history, history))
     assert repository.list_field_paths() == ()
     database.close()
+
+
+
+def test_database_upgrades_v1_to_v2_without_losing_measurements(tmp_path) -> None:
+    database_path = tmp_path / "legacy.sqlite"
+    database = SQLiteDatabase(database_path)
+    datum = make_datum(520.0)
+    SQLiteMeasurementRepository(database.connection).save(datum)
+    with database.connection:
+        database.connection.execute("DROP INDEX idx_swap_projects_updated")
+        database.connection.execute("DROP TABLE swap_projects")
+        database.connection.execute("DELETE FROM schema_migrations WHERE version = 2")
+        database.connection.execute("PRAGMA user_version = 1")
+    database.close()
+
+    upgraded = SQLiteDatabase(database_path)
+    assert upgraded.schema_version == 2
+    assert SQLiteMeasurementRepository(upgraded.connection).get_latest(datum.field_path) == datum
+    project_table = upgraded.connection.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'swap_projects'"
+    ).fetchone()
+    assert project_table is not None
+    upgraded.close()

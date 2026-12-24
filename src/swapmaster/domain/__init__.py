@@ -68,6 +68,7 @@ from swapmaster.domain.point_registration import (
     RegistrationStatus,
     register_measured_points,
 )
+from swapmaster.domain.project import SwapProject
 from swapmaster.domain.scan_calibration import (
     ScanCalibrationResult,
     ScanScaleReference,
@@ -89,6 +90,7 @@ from swapmaster.domain.swap_candidate import (
 )
 
 __all__ = [
+    "SwapProject",
     "CoordinateTransform",
     "ScanCalibrationResult",
     "ScanScaleReference",
