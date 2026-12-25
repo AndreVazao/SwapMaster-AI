@@ -135,7 +135,7 @@ def test_unknown_evidence_is_named_in_portuguese_and_requires_review() -> None:
 
 def test_complete_dimensions_still_require_review_for_unassessed_criteria() -> None:
     project = complete_project()
-    result = assess_project(project, NoMeasurements())
+    result = assess_project(project, cast(ProjectMeasurementWorkspace, NoMeasurements()))
     assert result.status is PreliminaryAssessmentStatus.ENGINEERING_REVIEW
     joined = " ".join(result.reasons)
     assert "geometria dos pontos de fixação" in joined
