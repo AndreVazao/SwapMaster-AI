@@ -32,6 +32,9 @@ def test_main_window_shows_portuguese_safety_notice_and_project_controls(
     assert window.save_button.text() == "Guardar alterações"
     assert not window.save_button.isEnabled()
     assert window.findChild(QtWidgets.QLabel, "avisoSeguranca") is not None
+    assert window.findChild(QtWidgets.QLineEdit, "vehicle_manufacturer") is not None
+    assert window.findChild(QtWidgets.QComboBox, "power_unit_propulsion") is not None
+    assert window.findChild(QtWidgets.QLineEdit, "vehicle_source") is not None
 
     window.close()
     database.close()
