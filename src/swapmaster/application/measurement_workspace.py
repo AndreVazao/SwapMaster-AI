@@ -140,10 +140,15 @@ class ProjectMeasurementWorkspace:
 
         path = f"project.{project.identifier}.measurements.{_slug(clean_description)}"
         history = self._measurements.get_history(path)
+        if history is not None and history.current.unit is not _UNIT_LABELS[unit]:
+            raise ValueError(
+                "A unidade desta medição não pode ser alterada; registe outra medição "
+                "com uma descrição distinta."
+            )
         revision = history.current.revision + 1 if history is not None else 1
         if path not in project.measurement_field_paths:
             self._projects.link_measurement_field_path(path)
-            project = self._projects.save_current()
+            self._projects.save_current()
 
         datum = EngineeringDatum(
             field_path=path,
@@ -166,7 +171,7 @@ class ProjectMeasurementWorkspace:
                 continue
             current = history.current
             value_label = "Desconhecido" if current.value is None else (
-                f"{current.value:g}"
+                f"{current.value:g}".replace(".", ",")
             )
             labels = {
                 EvidenceLevel.CONFIRMED: "Medido",
@@ -219,7 +224,8 @@ class ProjectMeasurementWorkspace:
                 missing.append(
                     MissingItem(
                         "Medição",
-                        f"Medição «{path.rsplit('.', 1)[-1].replace('_', ' ')}»: ainda não registada.",
+                        f"Medição «{path.rsplit('.', 1)[-1].replace('_', ' ')}»: "
+                        "ainda não registada.",
                     )
                 )
                 continue
@@ -227,14 +233,16 @@ class ProjectMeasurementWorkspace:
                 missing.append(
                     MissingItem(
                         "Medição",
-                        f"Medição «{path.rsplit('.', 1)[-1].replace('_', ' ')}»: valor desconhecido.",
+                        f"Medição «{path.rsplit('.', 1)[-1].replace('_', ' ')}»: "
+                        "valor desconhecido.",
                     )
                 )
             if history.current.evidence.level is EvidenceLevel.UNKNOWN:
                 missing.append(
                     MissingItem(
                         "Origem",
-                        f"Medição «{path.rsplit('.', 1)[-1].replace('_', ' ')}»: origem desconhecida.",
+                        f"Medição «{path.rsplit('.', 1)[-1].replace('_', ' ')}»: "
+                        "origem desconhecida.",
                     )
                 )
         if not project.measurement_field_paths:
