@@ -205,7 +205,7 @@ class MainWindow(QMainWindow):
             values = {
                 "manufacturer": getattr(record, "manufacturer"),
                 "model": getattr(record, "model"),
-                "year": str(getattr(record, "model")_year),
+                "year": str(getattr(record, "model_year")),
             }
         elif key == "power_unit":
             propulsion = {
