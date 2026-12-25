@@ -56,7 +56,8 @@ def _evidence(data: dict[str, str], label: str) -> Evidence:
 
 
 def _record_started(data: dict[str, str], keys: tuple[str, ...]) -> bool:
-    return any(_text(data, key) for key in keys)
+    selected_evidence = _text(data, "evidence")
+    return any(_text(data, key) for key in keys) or selected_evidence not in ("", "Desconhecido")
 
 
 def build_catalog_records(
