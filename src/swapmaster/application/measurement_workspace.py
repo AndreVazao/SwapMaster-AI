@@ -208,7 +208,6 @@ class ProjectMeasurementWorkspace:
                     MissingItem("Origem", f"{label}: origem da informação desconhecida.")
                 )
 
-        linked_histories = 0
         for path in project.measurement_field_paths:
             history = self._measurements.get_history(path)
             if history is None:
@@ -219,12 +218,18 @@ class ProjectMeasurementWorkspace:
                     )
                 )
                 continue
-            linked_histories += 1
             if history.current.value is None:
                 missing.append(
                     MissingItem(
                         "Medição",
                         f"Medição «{path.rsplit('.', 1)[-1].replace('_', ' ')}»: valor desconhecido.",
+                    )
+                )
+            if history.current.evidence.level is EvidenceLevel.UNKNOWN:
+                missing.append(
+                    MissingItem(
+                        "Origem",
+                        f"Medição «{path.rsplit('.', 1)[-1].replace('_', ' ')}»: origem desconhecida.",
                     )
                 )
         if not project.measurement_field_paths:
