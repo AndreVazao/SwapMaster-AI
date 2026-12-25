@@ -58,7 +58,10 @@ def test_startup_error_is_written_as_readable_traceback(
     destination = tmp_path / "logs" / "startup.log"
     monkeypatch.setattr(entrypoint, "_startup_log_path", lambda: destination)
 
-    log_path = entrypoint._write_startup_error(RuntimeError("falha simulada de arranque"))
+    try:
+        raise RuntimeError("falha simulada de arranque")
+    except RuntimeError as error:
+        log_path = entrypoint._write_startup_error(error)
 
     content = log_path.read_text(encoding="utf-8")
     assert log_path == destination
