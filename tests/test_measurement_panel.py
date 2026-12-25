@@ -44,7 +44,10 @@ def test_measurement_panel_records_and_displays_project_history(tmp_path: Path) 
 
         assert panel.measurement_list.count() == 1
         assert "700.5 mm" in panel.measurement_list.item(0).text()
-        assert any("Medição" in panel.missing_list.item(i).text() for i in range(panel.missing_list.count()))
+        assert any(
+            "Medição" in panel.missing_list.item(i).text()
+            for i in range(panel.missing_list.count())
+        )
         panel.measurement_list.setCurrentRow(0)
         application.processEvents()
         assert "Revisão 1" in panel.history_view.toPlainText()
