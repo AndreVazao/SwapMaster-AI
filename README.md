@@ -81,3 +81,8 @@ For development and tests including the desktop UI, install `python -m pip insta
 ### Vehicle, motor and gearbox records
 
 The next desktop increment adds optional vehicle, motor and gearbox forms. Each record is either absent or complete in its required identity fields; missing records and optional numeric values remain explicitly absent. Evidence is captured as measured, documented, estimated or unknown. Measured entries require a source or method, and unknown entries never retain a claimed source. Numeric inputs accept decimal commas. This remains data entry only: no measurements workflow or compatibility assessment is included in this increment.
+
+
+### Medições do projeto — primeira fatia da Fase 3
+
+A área de medições permite registar valores com unidade explícita, incerteza opcional e origem (medido, documentado, estimado ou desconhecido). Os caminhos internos são gerados por projeto e associados a `measurement_field_paths`. O histórico é append-only: uma correção cria uma nova revisão e preserva as anteriores. A vista «O que falta» assinala registos ausentes, origens desconhecidas e caminhos de medição associados sem histórico. A lista de medições obrigatórias ainda não é definida pelo produto; não são inventadas dimensões ou interfaces. A avaliação preliminar em linguagem simples é uma fatia posterior.

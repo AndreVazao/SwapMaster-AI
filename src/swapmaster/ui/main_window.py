@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
 from swapmaster.application.project_workspace import ProjectWorkspace
 from swapmaster.domain.catalog import (
     PowerUnit,
@@ -32,6 +33,7 @@ from swapmaster.domain.catalog import (
     VehiclePlatform,
 )
 from swapmaster.domain.evidence import EvidenceLevel
+from swapmaster.ui.measurement_panel import MeasurementPanel
 
 
 SAFETY_NOTICE = (
@@ -43,9 +45,15 @@ SAFETY_NOTICE = (
 class MainWindow(QMainWindow):
     """Project list and evidence-aware vehicle/powertrain forms."""
 
-    def __init__(self, workspace: ProjectWorkspace) -> None:
+    def __init__(
+        self,
+        workspace: ProjectWorkspace,
+        measurement_workspace: ProjectMeasurementWorkspace | None = None,
+    ) -> None:
         super().__init__()
         self._workspace = workspace
+        self._measurement_workspace = measurement_workspace
+        self.measurement_panel: MeasurementPanel | None = None
         self._fields: dict[str, dict[str, QWidget]] = {}
         self._status_labels: dict[str, QLabel] = {}
         self.setWindowTitle("SwapMaster AI")
@@ -120,6 +128,9 @@ class MainWindow(QMainWindow):
         forms_layout.addStretch(1)
         scroll.setWidget(forms)
         right_layout.addWidget(scroll, 1)
+        if self._measurement_workspace is not None:
+            self.measurement_panel = MeasurementPanel(self._measurement_workspace)
+            right_layout.addWidget(self.measurement_panel, 2)
 
         self.save_button = QPushButton("Guardar alterações", right)
         self.save_button.clicked.connect(self._save_project)
@@ -287,6 +298,8 @@ class MainWindow(QMainWindow):
         self.name_edit.setEnabled(enabled)
         self.notes_edit.setEnabled(enabled)
         self.save_button.setEnabled(enabled)
+        if self.measurement_panel is not None:
+            self.measurement_panel.set_project_enabled(enabled)
         for controls in self._fields.values():
             for widget in controls.values():
                 widget.setEnabled(enabled)
@@ -303,6 +316,8 @@ class MainWindow(QMainWindow):
         self._write_form("vehicle", project.vehicle)
         self._write_form("power_unit", project.power_unit)
         self._write_form("transmission", project.transmission)
+        if self.measurement_panel is not None:
+            self.measurement_panel.refresh()
         self._refresh_projects(project.identifier)
 
     def _create_project(self) -> None:
