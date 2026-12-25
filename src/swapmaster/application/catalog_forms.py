@@ -1,3 +1,4 @@
+# ruff: noqa: I001
 """Qt-independent builders and validation for the catalogue forms."""
 
 from __future__ import annotations
