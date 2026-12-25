@@ -131,3 +131,25 @@ def test_empty_project_reports_missing_data_without_inventing_dimensions(service
     assert any("Veículo" in item.description for item in gaps)
     assert "não define uma lista" in descriptions
     assert "não são presumidas dimensões nem interfaces" in descriptions
+
+
+def test_unknown_measurement_is_recorded_without_value_or_source(services) -> None:
+    _, _, _, _, workspace = services
+    history = workspace.record_measurement(
+        description="Distância entre interfaces",
+        value="",
+        unit="mm",
+        uncertainty="",
+        evidence="Desconhecido",
+        source_or_method="",
+    )
+    assert history.current.value is None
+    assert history.current.evidence.level.value == "unknown"
+    assert any("origem desconhecida" in item.description for item in workspace.missing_items())
+
+
+def test_existing_measurement_unit_cannot_be_changed(services) -> None:
+    _, _, _, _, workspace = services
+    workspace.record_measurement(**measured())
+    with pytest.raises(ValueError, match="unidade desta medição não pode ser alterada"):
+        workspace.record_measurement(**measured(unit="kg"))
