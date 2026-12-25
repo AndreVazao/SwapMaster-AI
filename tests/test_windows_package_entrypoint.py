@@ -75,7 +75,7 @@ def test_smoke_option_builds_window_headlessly(tmp_path: Path) -> None:
     from PySide6.QtWidgets import QApplication, QLabel
 
     from swapmaster.__main__ import _build_workspaces
-    from swapmaster.ui.main_window import MainWindow, SAFETY_NOTICE
+    from swapmaster.ui.main_window import SAFETY_NOTICE, MainWindow
 
     application = QApplication.instance() or QApplication([])
     database, projects, measurements = _build_workspaces(tmp_path / "smoke.sqlite3")
