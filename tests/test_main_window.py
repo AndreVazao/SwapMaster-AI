@@ -6,18 +6,18 @@ from pathlib import Path
 import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-QtWidgets = pytest.importorskip("PySide6.QtWidgets")
-
 from swapmaster.application.project_workspace import ProjectWorkspace
 from swapmaster.application.swap_project_service import SwapProjectService
 from swapmaster.infrastructure.persistence.sqlite import SQLiteDatabase
 from swapmaster.infrastructure.persistence.sqlite_projects import SQLiteSwapProjectRepository
-from swapmaster.ui.main_window import MainWindow
 
 
 def test_main_window_shows_portuguese_safety_notice_and_project_controls(
     tmp_path: Path,
 ) -> None:
+    QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+    from swapmaster.ui.main_window import MainWindow
+
     application = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     database = SQLiteDatabase(tmp_path / "window.sqlite3")
     workspace = ProjectWorkspace(
