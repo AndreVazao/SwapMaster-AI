@@ -1,13 +1,17 @@
-# PyInstaller onedir package. Qt's PyInstaller hooks collect the required Qt plugins.
+# PyInstaller onedir package. Run PyInstaller from the repository root.
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_submodules
 
-ROOT = Path(SPECPATH).resolve().parent.parent
+ROOT = Path.cwd().resolve()
+ENTRYPOINT = ROOT / "src" / "swapmaster" / "__main__.py"
+if not ENTRYPOINT.is_file():
+    raise FileNotFoundError(f"SwapMaster AI entry point not found: {ENTRYPOINT}")
+
 hidden_imports = collect_submodules("swapmaster")
 
 a = Analysis(
-    [str(ROOT / "src" / "swapmaster" / "__main__.py")],
+    [str(ENTRYPOINT)],
     pathex=[str(ROOT / "src")],
     binaries=[],
     datas=[],
