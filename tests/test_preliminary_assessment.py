@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from types import SimpleNamespace
+from typing import cast
 
 import pytest
 
@@ -32,10 +32,10 @@ UNKNOWN = Evidence(EvidenceLevel.UNKNOWN)
 
 
 class NoMeasurements:
-    def list_measurements(self):
+    def list_measurements(self) -> tuple[()]:
         return ()
 
-    def get_history(self, field_path: str):
+    def get_history(self, field_path: str) -> object:
         raise AssertionError(f"Não era esperado histórico para {field_path}")
 
 
@@ -88,7 +88,10 @@ def complete_project(evidence: Evidence = CONFIRMED) -> SwapProject:
 
 
 def test_empty_project_is_insufficient_with_plain_portuguese_reasons() -> None:
-    result = assess_project(SwapProject(name="Projeto vazio"), NoMeasurements())
+    result = assess_project(
+        SwapProject(name="Projeto vazio"),
+        cast(ProjectMeasurementWorkspace, NoMeasurements()),
+    )
     assert result.status is PreliminaryAssessmentStatus.INSUFFICIENT_DATA
     joined = " ".join(result.reasons)
     assert "Veículo: registo em falta" in joined
@@ -109,7 +112,7 @@ def test_three_records_without_dimensions_or_interfaces_are_insufficient() -> No
         power_unit=engine,
         transmission=gearbox,
     )
-    result = assess_project(project, NoMeasurements())
+    result = assess_project(project, cast(ProjectMeasurementWorkspace, NoMeasurements()))
     assert result.status is PreliminaryAssessmentStatus.INSUFFICIENT_DATA
     joined = " ".join(result.reasons)
     assert "dimensões declaradas do espaço do compartimento do veículo" in joined
@@ -143,7 +146,8 @@ def test_complete_dimensions_still_require_review_for_unassessed_criteria() -> N
 
 def test_workspace_without_open_project_is_insufficient() -> None:
     workspace = ProjectPreliminaryAssessmentWorkspace(
-        ProjectSource(None), NoMeasurements()
+        cast(ProjectWorkspace, ProjectSource(None)),
+        cast(ProjectMeasurementWorkspace, NoMeasurements()),
     )
     result = workspace.evaluate()
     assert result.status is PreliminaryAssessmentStatus.INSUFFICIENT_DATA
