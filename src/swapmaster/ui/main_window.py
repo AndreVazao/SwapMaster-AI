@@ -201,7 +201,7 @@ class MainWindow(QMainWindow):
         evidence = controls["evidence"]
         if isinstance(evidence, QComboBox):
             evidence.setCurrentText("Desconhecido")
-        if record is None:
+        status = self._status_labels[key]\n        status.setText("Em falta" if record is None else "Registado")\n        if record is None:
             return
 
         values: dict[str, str] = {}
