@@ -6,8 +6,6 @@ from typing import cast
 
 import pytest
 
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-
 from swapmaster.application.project_workspace import ProjectWorkspace
 from swapmaster.application.preliminary_assessment import (
     PreliminaryAssessmentStatus,
@@ -125,7 +123,7 @@ def test_three_records_without_dimensions_or_interfaces_are_insufficient() -> No
 
 def test_unknown_evidence_is_named_in_portuguese_and_requires_review() -> None:
     project = complete_project(UNKNOWN)
-    result = assess_project(project, NoMeasurements())
+    result = assess_project(project, cast(ProjectMeasurementWorkspace, NoMeasurements()))
     assert result.status is PreliminaryAssessmentStatus.ENGINEERING_REVIEW
     joined = " ".join(result.reasons)
     assert "Veículo: tem origem desconhecida" in joined
@@ -159,6 +157,7 @@ def test_workspace_without_open_project_is_insufficient() -> None:
 def test_main_window_displays_portuguese_preliminary_assessment_panel(
     tmp_path: Path,
 ) -> None:
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
     from swapmaster.application.measurement_service import MeasurementService
     from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
