@@ -162,7 +162,6 @@ def test_main_window_displays_portuguese_preliminary_assessment_panel(
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
     from swapmaster.application.measurement_service import MeasurementService
-    from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
     from swapmaster.application.swap_project_service import SwapProjectService
     from swapmaster.infrastructure.persistence.sqlite import (
         SQLiteDatabase,
