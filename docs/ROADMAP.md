@@ -212,3 +212,17 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Deterministic strict JSON export/import with explicit conflict errors and atomic no-overwrite imports.
 - [ ] User end-to-end verification on the target Windows machine.
 - [ ] Phase 2 desktop main screen and PT-PT vehicle/engine/gearbox registration.
+
+
+## First usable product — Phase 2 (first reviewable slice)
+
+- [x] Optional PySide6 UI extra; core dependencies remain empty.
+- [x] Qt-independent project workspace presentation model using `SwapProjectService`.
+- [x] PT-PT desktop window with permanent engineering safety notice.
+- [x] Local project list, create, open and save operations; project notes editable.
+- [x] Per-user local SQLite default path and explicit `--database` override.
+- [x] Module entry point: `python -m swapmaster`.
+- [x] Automated presentation-model tests and offscreen Qt window test.
+- [ ] User end-to-end verification on the target Windows machine.
+- [ ] Phase 2 follow-up: vehicle, power-unit and transmission data-entry forms with evidence/source capture.
+- [ ] Phase 3: measurement screen and first plain-language preliminary assessment.
