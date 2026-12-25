@@ -20,6 +20,14 @@ from PySide6.QtWidgets import (
 )
 
 from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
+from swapmaster.domain.evidence import EvidenceLevel
+
+_EVIDENCE_LABELS = {
+    EvidenceLevel.CONFIRMED: "Medido",
+    EvidenceLevel.DOCUMENTED: "Documentado",
+    EvidenceLevel.ESTIMATED: "Estimado",
+    EvidenceLevel.UNKNOWN: "Desconhecido",
+}
 
 
 class MeasurementPanel(QWidget):
@@ -176,7 +184,7 @@ class MeasurementPanel(QWidget):
                 formatted_value = f"{datum.value:g}".replace(".", ",")
                 value = f"{formatted_value} {datum.unit.value}"
             lines.append(f"Revisão {datum.revision}: {value}")
-            lines.append(f"Origem: {datum.evidence.level.value}")
+            lines.append(f"Origem: {_EVIDENCE_LABELS[datum.evidence.level]}")
             if datum.evidence.source:
                 lines.append(f"Fonte: {datum.evidence.source}")
             if datum.evidence.method:

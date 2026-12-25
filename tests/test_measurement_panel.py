@@ -51,6 +51,7 @@ def test_measurement_panel_records_and_displays_project_history(tmp_path: Path) 
         panel.measurement_list.setCurrentRow(0)
         application.processEvents()
         assert "Revisão 1" in panel.history_view.toPlainText()
+        assert "Origem: Medido" in panel.history_view.toPlainText()
         assert "Medição manual" in panel.history_view.toPlainText()
         panel.close()
     finally:
