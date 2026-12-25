@@ -11,7 +11,12 @@ from datetime import UTC, datetime
 from swapmaster.application.measurement_service import MeasurementService
 from swapmaster.application.project_workspace import ProjectWorkspace
 from swapmaster.domain.evidence import Evidence, EvidenceLevel
-from swapmaster.domain.measurement import EngineeringDatum, MeasurementHistory, MeasurementUnit
+from swapmaster.domain.measurement import (
+    EngineeringDatum,
+    MeasurementHistory,
+    MeasurementUnit,
+)
+from swapmaster.domain.project import SwapProject
 
 
 _EVIDENCE_LABELS = {
@@ -79,7 +84,7 @@ class ProjectMeasurementWorkspace:
         self._projects = projects
         self._measurements = measurements
 
-    def _project(self):
+    def _project(self) -> SwapProject:
         project = self._projects.current_project
         if project is None:
             raise ValueError("Abra primeiro um projeto.")
