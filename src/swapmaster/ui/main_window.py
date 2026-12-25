@@ -203,9 +203,9 @@ class MainWindow(QMainWindow):
         values: dict[str, str] = {}
         if key == "vehicle":
             values = {
-                "manufacturer": record.manufacturer,
-                "model": record.model,
-                "year": str(record.model_year),
+                "manufacturer": getattr(record, "manufacturer"),
+                "model": getattr(record, "model"),
+                "year": str(getattr(record, "model")_year),
             }
         elif key == "power_unit":
             propulsion = {
@@ -214,17 +214,17 @@ class MainWindow(QMainWindow):
                 PropulsionType.HYBRID: "Híbrido",
             }
             values = {
-                "manufacturer": record.manufacturer, "model": record.model,
-                "propulsion": propulsion[record.propulsion],
-                "mass": self._format_number(record.mass_kg),
-                "power": self._format_number(record.power_kw),
-                "torque": self._format_number(record.torque_nm),
+                "manufacturer": getattr(record, "manufacturer"), "model": getattr(record, "model"),
+                "propulsion": propulsion[getattr(record, "propulsion")],
+                "mass": self._format_number(getattr(record, "mass_kg")),
+                "power": self._format_number(getattr(record, "power_kw")),
+                "torque": self._format_number(getattr(record, "torque_nm")),
             }
         else:
             values = {
-                "manufacturer": record.manufacturer, "model": record.model,
-                "mass": self._format_number(record.mass_kg),
-                "torque": self._format_number(record.input_torque_limit_nm),
+                "manufacturer": getattr(record, "manufacturer"), "model": getattr(record, "model"),
+                "mass": self._format_number(getattr(record, "mass_kg")),
+                "torque": self._format_number(getattr(record, "input_torque_limit_nm")),
             }
         for name, value in values.items():
             widget = controls[name]
@@ -232,14 +232,14 @@ class MainWindow(QMainWindow):
                 widget.setCurrentText(value)
             elif isinstance(widget, QLineEdit):
                 widget.setText(value)
-        evidence_data = record.evidence
+        evidence_data = getattr(record, "evidence")
         level_labels = {
             EvidenceLevel.CONFIRMED: "Medido",
             EvidenceLevel.DOCUMENTED: "Documentado",
             EvidenceLevel.ESTIMATED: "Estimado",
             EvidenceLevel.UNKNOWN: "Desconhecido",
         }
-        evidence.setCurrentText(level_labels[evidence_data.level])
+        if isinstance(evidence, QComboBox):\n            evidence.setCurrentText(level_labels[evidence_data.level])
         source = controls["source"]
         if isinstance(source, QLineEdit):
             source.setText(evidence_data.method or evidence_data.source or "")
