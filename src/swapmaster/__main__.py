@@ -7,9 +7,14 @@ import os
 import sys
 from pathlib import Path
 
+from swapmaster.application.measurement_service import MeasurementService
+from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
 from swapmaster.application.project_workspace import ProjectWorkspace
 from swapmaster.application.swap_project_service import SwapProjectService
-from swapmaster.infrastructure.persistence.sqlite import SQLiteDatabase
+from swapmaster.infrastructure.persistence.sqlite import (
+    SQLiteDatabase,
+    SQLiteMeasurementRepository,
+)
 from swapmaster.infrastructure.persistence.sqlite_projects import SQLiteSwapProjectRepository
 
 
@@ -50,7 +55,10 @@ def main() -> int:
     try:
         repository = SQLiteSwapProjectRepository(database.connection)
         workspace = ProjectWorkspace(SwapProjectService(repository))
-        window = MainWindow(workspace)
+        measurement_repository = SQLiteMeasurementRepository(database.connection)
+        measurement_service = MeasurementService(measurement_repository)
+        measurement_workspace = ProjectMeasurementWorkspace(workspace, measurement_service)
+        window = MainWindow(workspace, measurement_workspace)
         window.show()
         return application.exec()
     finally:
