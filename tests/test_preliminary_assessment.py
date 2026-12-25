@@ -8,6 +8,7 @@ import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
+from swapmaster.application.project_workspace import ProjectWorkspace
 from swapmaster.application.preliminary_assessment import (
     PreliminaryAssessmentStatus,
     ProjectPreliminaryAssessmentWorkspace,
