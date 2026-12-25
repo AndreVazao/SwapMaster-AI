@@ -100,7 +100,9 @@ class MeasurementPanel(QWidget):
             self.evidence, self.source, self.notes, self.record_button,
         ):
             widget.setEnabled(enabled)
-        if not enabled:
+        if enabled:
+            self._evidence_changed(self.evidence.currentText())
+        else:
             self.measurement_list.clear()
             self.history_view.clear()
             self.missing_list.clear()
@@ -168,7 +170,7 @@ class MeasurementPanel(QWidget):
             return
         lines = [f"Caminho interno: {history.field_path}", ""]
         for datum in history.revisions:
-            value = "Desconhecido" if datum.value is None else f"{datum.value:g} {datum.unit.value}"
+            value = "Desconhecido" if datum.value is None else f"{datum.value:g}".replace(".", ",") + f" {datum.unit.value}"
             lines.append(f"Revisão {datum.revision}: {value}")
             lines.append(f"Origem: {datum.evidence.level.value}")
             if datum.evidence.source:
@@ -176,11 +178,14 @@ class MeasurementPanel(QWidget):
             if datum.evidence.method:
                 lines.append(f"Método: {datum.evidence.method}")
             if datum.uncertainty is not None:
-                lines.append(f"Incerteza: ±{datum.uncertainty:g} {datum.unit.value}")
+                lines.append(f"Incerteza: ±{datum.uncertainty:g}".replace(".", ",") + f" {datum.unit.value}")
             if datum.evidence.notes:
                 lines.append(f"Notas: {datum.evidence.notes}")
             if datum.recorded_at:
-                lines.append(f"Registada em: {datum.recorded_at.astimezone().strftime('%d/%m/%Y %H:%M:%S %Z')}")
+                formatted = datum.recorded_at.astimezone().strftime(
+                    "%d/%m/%Y %H:%M:%S %Z"
+                )
+                lines.append(f"Registada em: {formatted}")
             lines.append("")
         self.history_view.setPlainText("\n".join(lines))
 
