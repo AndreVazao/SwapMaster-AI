@@ -62,3 +62,17 @@ SwapMaster AI is a planning and engineering-support tool, not a substitute for v
 
 Development: André Vazão  
 AI-assisted architecture and engineering support: ChatGPT
+
+
+## Desktop workspace (optional UI)
+
+Install the desktop interface without adding Qt to the core dependencies:
+
+```bash
+python -m pip install -e ".[ui]"
+python -m swapmaster
+```
+
+The first desktop increment provides a Portuguese (Portugal) project workspace: create, list, open and save local swap projects. The default SQLite file is stored in the current user's application-data directory. A custom local path can be supplied with `python -m swapmaster --database "C:\\caminho\\swapmaster.sqlite3"`. The application does not use accounts, cloud storage or network services.
+
+For development and tests including the desktop UI, install `python -m pip install -e ".[dev,ui]"`. The core package remains usable and testable without PySide6.
