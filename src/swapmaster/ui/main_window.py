@@ -24,7 +24,12 @@ from PySide6.QtWidgets import (
 )
 
 from swapmaster.application.project_workspace import ProjectWorkspace
-from swapmaster.domain.catalog import PowerUnit, PropulsionType, Transmission, VehiclePlatform
+from swapmaster.domain.catalog import (
+    PowerUnit,
+    PropulsionType,
+    Transmission,
+    VehiclePlatform,
+)
 from swapmaster.domain.evidence import EvidenceLevel
 
 
