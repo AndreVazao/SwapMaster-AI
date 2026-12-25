@@ -203,24 +203,31 @@ def assess_project(
             reasons.append(evidence_reason)
             review_required = True
 
-    for item in measurements.list_measurements():
+    for field_path in project.measurement_field_paths:
+        description = field_path.rsplit(".", 1)[-1].replace("_", " ")
+        try:
+            history = measurements.get_history(field_path)
+        except ValueError:
+            reasons.append(
+                f"Medição «{description}»: ainda não existe registo no histórico."
+            )
+            continue
         measurement_count += 1
-        history = measurements.get_history(item.field_path)
         measurement_revisions += len(history.revisions)
         current = history.current
         evidence_label = _EVIDENCE_LABELS[current.evidence.level]
         reasons.append(
-            f"Medição «{item.description}»: {len(history.revisions)} "
+            f"Medição «{description}»: {len(history.revisions)} "
             f"revisão(ões); origem mais recente: {evidence_label}."
         )
         evidence_reason = _evidence_reason(
-            f"Medição «{item.description}»", current.evidence.level
+            f"Medição «{description}»", current.evidence.level
         )
         if evidence_reason:
             reasons.append(evidence_reason)
             review_required = True
         if current.value is None:
-            reasons.append(f"Medição «{item.description}»: o valor é desconhecido.")
+            reasons.append(f"Medição «{description}»: o valor é desconhecido.")
 
     if not project.measurement_field_paths:
         reasons.append(
