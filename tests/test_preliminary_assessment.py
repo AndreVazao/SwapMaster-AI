@@ -119,7 +119,7 @@ def test_three_records_without_dimensions_or_interfaces_are_insufficient() -> No
     assert "dimensões externas declaradas do motor" in joined
     assert "interface do lado do motor" in joined
     assert "interface do lado da caixa" in joined
-    assert "Não se presumem dimensões nem interfaces" in joined
+    assert "não se presumem dimensões nem interfaces" in joined
 
 
 def test_unknown_evidence_is_named_in_portuguese_and_requires_review() -> None:
