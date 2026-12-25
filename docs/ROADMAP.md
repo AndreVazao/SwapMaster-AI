@@ -238,3 +238,16 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Save/reopen through `SwapProjectService` without changing domain models or JSON schema.
 - [ ] User end-to-end verification of all forms on the target Windows machine.
 - [ ] Phase 3 measurement screen and first preliminary assessment remain out of scope.
+
+
+## Fase 3 — primeira fatia: medições e dados em falta
+
+- [x] Ecrã PT-PT para registar medições associadas ao projeto aberto.
+- [x] Caminhos internos gerados a partir da descrição e ligados a `measurement_field_paths`.
+- [x] Origem, fonte/método, unidade e incerteza opcional com validação localizada e vírgula decimal.
+- [x] Consulta de histórico imutável; correções acrescentam uma revisão.
+- [x] Vista «O que falta» para registos ausentes, origens desconhecidas e medições associadas ainda sem histórico.
+- [ ] Avaliação preliminar em linguagem simples, com resultados conservadores e razões explícitas.
+- [ ] Definição validada dos campos/dimensões/interfaces obrigatórios; não presumir requisitos sem dados de produto.
+
+Esta fatia não altera os modelos de medição nem o esquema SQLite. A persistência é feita pelos serviços e repositórios existentes. A avaliação preliminar permanece fora desta entrega.
