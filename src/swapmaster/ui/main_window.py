@@ -239,7 +239,8 @@ class MainWindow(QMainWindow):
             EvidenceLevel.ESTIMATED: "Estimado",
             EvidenceLevel.UNKNOWN: "Desconhecido",
         }
-        if isinstance(evidence, QComboBox):\n            evidence.setCurrentText(level_labels[evidence_data.level])
+        if isinstance(evidence, QComboBox):
+            evidence.setCurrentText(level_labels[evidence_data.level])
         source = controls["source"]
         if isinstance(source, QLineEdit):
             source.setText(evidence_data.method or evidence_data.source or "")
