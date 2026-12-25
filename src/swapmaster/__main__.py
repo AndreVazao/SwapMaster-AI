@@ -110,7 +110,9 @@ def _run() -> int:
         help="caminho da base de dados SQLite local",
     )
     parser.add_argument(
-        "--version", action="version", version=f"SwapMaster AI {__version__}"
+        "--version",
+        action="store_true",
+        help="mostra a versão e termina",
     )
     parser.add_argument(
         "--smoke",
@@ -118,6 +120,17 @@ def _run() -> int:
         help="verifica Qt, janela e base local sem abrir a interface normal",
     )
     arguments = parser.parse_args()
+    if arguments.version:
+        version_message = f"SwapMaster AI {__version__}"
+        if sys.stdout is not None:
+            print(version_message)
+        else:
+            from PySide6.QtWidgets import QApplication, QMessageBox
+
+            application = QApplication.instance() or QApplication(["SwapMasterAI", "--version"])
+            QMessageBox.information(None, "SwapMaster AI", version_message)
+            application.processEvents()
+        return 0
     if arguments.smoke:
         return _run_smoke_test()
 
@@ -151,14 +164,15 @@ def main() -> int:
                 f"Não foi possível iniciar o SwapMaster AI: {error}\n"
                 f"Também não foi possível guardar o registo: {log_error}"
             )
-        print(message, file=sys.stderr)
+        if sys.stderr is not None:
+            print(message, file=sys.stderr)
         if "--smoke" not in sys.argv:
             try:
                 from PySide6.QtWidgets import QApplication, QMessageBox
 
-                application = QApplication.instance()
-                if application is not None:
-                    QMessageBox.critical(None, "Erro de arranque — SwapMaster AI", message)
+                application = QApplication.instance() or QApplication(["SwapMasterAI"])
+                QMessageBox.critical(None, "Erro de arranque — SwapMaster AI", message)
+                application.processEvents()
             except Exception:
                 pass
         return 1
