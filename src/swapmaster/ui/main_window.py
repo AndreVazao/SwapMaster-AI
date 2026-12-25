@@ -40,7 +40,7 @@ class MainWindow(QMainWindow):
     def __init__(self, workspace: ProjectWorkspace) -> None:
         super().__init__()
         self._workspace = workspace
-        self._fields: dict[str, dict[str, QWidget]] = {}
+        self._fields: dict[str, dict[str, QWidget]] = {}\n        self._status_labels: dict[str, QLabel] = {}
         self.setWindowTitle("SwapMaster AI")
         self.resize(1180, 820)
         self._build_ui()
@@ -136,7 +136,7 @@ class MainWindow(QMainWindow):
     ) -> None:
         group = QGroupBox(title)
         layout = QFormLayout(group)
-        controls: dict[str, QWidget] = {}
+        controls: dict[str, QWidget] = {}\n        status = QLabel("Em falta", group)\n        self._status_labels[key] = status\n        layout.addRow("Estado", status)
         for field_key, label in fields:
             if field_key == "propulsion":
                 control = QComboBox(group)
