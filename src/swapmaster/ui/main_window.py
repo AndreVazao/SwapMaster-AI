@@ -1,34 +1,48 @@
-"""Thin PySide6 window for the first project-workspace increment."""
+"""Thin PySide6 widgets for the Portuguese project workspace."""
 
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QComboBox,
+    QFormLayout,
+    QGroupBox,
     QHBoxLayout,
     QInputDialog,
     QLabel,
+    QLineEdit,
     QListWidget,
     QListWidgetItem,
     QMainWindow,
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
+    QScrollArea,
     QSplitter,
     QVBoxLayout,
     QWidget,
 )
 
 from swapmaster.application.project_workspace import ProjectWorkspace
+from swapmaster.domain.catalog import PropulsionType
+from swapmaster.domain.evidence import EvidenceLevel
+
+
+SAFETY_NOTICE = (
+    "AVALIAÇÃO PRELIMINAR — não prova que a troca é segura, legal ou pronta "
+    "a fabricar. NOT FOR MANUFACTURE até revisão independente por profissional qualificado."
+)
 
 
 class MainWindow(QMainWindow):
-    """Portuguese (Portugal) project list and basic project editor."""
+    """Project list and evidence-aware vehicle/powertrain forms."""
 
     def __init__(self, workspace: ProjectWorkspace) -> None:
         super().__init__()
         self._workspace = workspace
+        self._fields: dict[str, dict[str, QWidget]] = {}
         self.setWindowTitle("SwapMaster AI")
-        self.resize(1100, 720)
+        self.resize(1180, 820)
         self._build_ui()
         self._refresh_projects()
         self._show_current_project()
@@ -36,12 +50,7 @@ class MainWindow(QMainWindow):
     def _build_ui(self) -> None:
         central = QWidget(self)
         root = QVBoxLayout(central)
-
-        safety = QLabel(
-            "AVALIAÇÃO PRELIMINAR — não prova que a troca é segura, legal ou pronta "
-            "a fabricar. NOT FOR MANUFACTURE até revisão independente por profissional "
-            "qualificado."
-        )
+        safety = QLabel(SAFETY_NOTICE)
         safety.setWordWrap(True)
         safety.setObjectName("avisoSeguranca")
         safety.setStyleSheet(
@@ -49,7 +58,6 @@ class MainWindow(QMainWindow):
             "font-weight: bold; padding: 10px; }"
         )
         root.addWidget(safety)
-
         heading = QLabel("Projetos de troca")
         heading.setStyleSheet("font-size: 22px; font-weight: bold;")
         root.addWidget(heading)
@@ -61,7 +69,6 @@ class MainWindow(QMainWindow):
         self.project_list.setObjectName("listaProjetos")
         self.project_list.itemDoubleClicked.connect(self._open_selected)
         left_layout.addWidget(self.project_list)
-
         actions = QHBoxLayout()
         self.new_button = QPushButton("Novo projeto", left)
         self.open_button = QPushButton("Abrir", left)
@@ -76,30 +83,45 @@ class MainWindow(QMainWindow):
         self.project_heading = QLabel("Nenhum projeto aberto", right)
         self.project_heading.setStyleSheet("font-size: 18px; font-weight: bold;")
         right_layout.addWidget(self.project_heading)
-
         right_layout.addWidget(QLabel("Nome do projeto", right))
-        self.name_edit = QPlainTextEdit(right)
+        self.name_edit = QLineEdit(right)
         self.name_edit.setObjectName("nomeProjeto")
-        self.name_edit.setMaximumHeight(48)
         right_layout.addWidget(self.name_edit)
-
         right_layout.addWidget(QLabel("Notas do projeto", right))
         self.notes_edit = QPlainTextEdit(right)
         self.notes_edit.setObjectName("notasProjeto")
+        self.notes_edit.setMaximumHeight(72)
         self.notes_edit.setPlaceholderText("Notas livres sobre este projeto…")
         right_layout.addWidget(self.notes_edit)
+
+        scroll = QScrollArea(right)
+        scroll.setWidgetResizable(True)
+        forms = QWidget(scroll)
+        forms_layout = QVBoxLayout(forms)
+        self._add_record_form(forms_layout, "vehicle", "Veículo", [
+            ("manufacturer", "Marca"), ("model", "Modelo"), ("year", "Ano"),
+        ], False)
+        self._add_record_form(forms_layout, "power_unit", "Motor", [
+            ("manufacturer", "Marca"), ("model", "Modelo"),
+            ("propulsion", "Tipo de propulsão"), ("power", "Potência (kW)"),
+            ("torque", "Binário (Nm)"), ("mass", "Massa (kg)"),
+        ], True)
+        self._add_record_form(forms_layout, "transmission", "Caixa", [
+            ("manufacturer", "Marca"), ("model", "Modelo"),
+            ("mass", "Massa (kg)"), ("torque", "Binário máximo (Nm)"),
+        ], False)
+        forms_layout.addStretch(1)
+        scroll.setWidget(forms)
+        right_layout.addWidget(scroll, 1)
 
         self.save_button = QPushButton("Guardar alterações", right)
         self.save_button.clicked.connect(self._save_project)
         right_layout.addWidget(self.save_button)
-        right_layout.addStretch(1)
-
         splitter.addWidget(left)
         splitter.addWidget(right)
         splitter.setStretchFactor(0, 1)
-        splitter.setStretchFactor(1, 2)
+        splitter.setStretchFactor(1, 3)
         root.addWidget(splitter, 1)
-
         footer = QLabel(
             "Os dados são guardados localmente neste computador. "
             "Esta versão não utiliza contas, serviços cloud nem envia dados."
@@ -107,6 +129,127 @@ class MainWindow(QMainWindow):
         footer.setWordWrap(True)
         root.addWidget(footer)
         self.setCentralWidget(central)
+
+    def _add_record_form(
+        self, parent: QVBoxLayout, key: str, title: str,
+        fields: list[tuple[str, str]], has_propulsion: bool,
+    ) -> None:
+        group = QGroupBox(title)
+        layout = QFormLayout(group)
+        controls: dict[str, QWidget] = {}
+        for field_key, label in fields:
+            if field_key == "propulsion":
+                control = QComboBox(group)
+                control.addItems(["", "Combustão", "Elétrico", "Híbrido"])
+            else:
+                control = QLineEdit(group)
+                control.setPlaceholderText("Em falta" if field_key in {
+                    "power", "torque", "mass"
+                } else "")
+            control.setObjectName(f"{key}_{field_key}")
+            controls[field_key] = control
+            layout.addRow(label, control)
+        evidence = QComboBox(group)
+        evidence.addItems(["Desconhecido", "Medido", "Documentado", "Estimado"])
+        evidence.setObjectName(f"{key}_evidence")
+        source = QLineEdit(group)
+        source.setObjectName(f"{key}_source")
+        source.setPlaceholderText("Fonte ou método (obrigatório se Medido)")
+        notes = QLineEdit(group)
+        notes.setObjectName(f"{key}_evidence_notes")
+        notes.setPlaceholderText("Nota sobre a origem (opcional)")
+        controls["evidence"] = evidence
+        controls["source"] = source
+        controls["notes"] = notes
+        layout.addRow("Origem da informação", evidence)
+        layout.addRow("Fonte ou método", source)
+        layout.addRow("Nota da evidência", notes)
+        evidence.currentTextChanged.connect(
+            lambda value, field=source: self._evidence_changed(value, field)
+        )
+        self._evidence_changed(evidence.currentText(), source)
+        parent.addWidget(group)
+        self._fields[key] = controls
+
+    @staticmethod
+    def _evidence_changed(value: str, source: QLineEdit) -> None:
+        unknown = value == "Desconhecido"
+        source.setEnabled(not unknown)
+        if unknown:
+            source.clear()
+
+    def _read_form(self, key: str) -> dict[str, str]:
+        result: dict[str, str] = {}
+        for name, widget in self._fields[key].items():
+            if isinstance(widget, QComboBox):
+                result[name] = widget.currentText()
+            elif isinstance(widget, QLineEdit):
+                result[name] = widget.text()
+        return result
+
+    def _write_form(self, key: str, record: object | None) -> None:
+        controls = self._fields[key]
+        for widget in controls.values():
+            if isinstance(widget, QLineEdit):
+                widget.clear()
+        if isinstance(controls.get("propulsion"), QComboBox):
+            controls["propulsion"].setCurrentIndex(0)  # type: ignore[union-attr]
+        evidence = controls["evidence"]
+        if isinstance(evidence, QComboBox):
+            evidence.setCurrentText("Desconhecido")
+        if record is None:
+            return
+
+        values: dict[str, str] = {}
+        if key == "vehicle":
+            values = {
+                "manufacturer": record.manufacturer,
+                "model": record.model,
+                "year": str(record.model_year),
+            }
+        elif key == "power_unit":
+            propulsion = {
+                PropulsionType.COMBUSTION: "Combustão",
+                PropulsionType.ELECTRIC: "Elétrico",
+                PropulsionType.HYBRID: "Híbrido",
+            }
+            values = {
+                "manufacturer": record.manufacturer, "model": record.model,
+                "propulsion": propulsion[record.propulsion],
+                "mass": self._format_number(record.mass_kg),
+                "power": self._format_number(record.power_kw),
+                "torque": self._format_number(record.torque_nm),
+            }
+        else:
+            values = {
+                "manufacturer": record.manufacturer, "model": record.model,
+                "mass": self._format_number(record.mass_kg),
+                "torque": self._format_number(record.input_torque_limit_nm),
+            }
+        for name, value in values.items():
+            widget = controls[name]
+            if isinstance(widget, QComboBox):
+                widget.setCurrentText(value)
+            elif isinstance(widget, QLineEdit):
+                widget.setText(value)
+        evidence_data = record.evidence
+        level_labels = {
+            EvidenceLevel.CONFIRMED: "Medido",
+            EvidenceLevel.DOCUMENTED: "Documentado",
+            EvidenceLevel.ESTIMATED: "Estimado",
+            EvidenceLevel.UNKNOWN: "Desconhecido",
+        }
+        evidence.setCurrentText(level_labels[evidence_data.level])
+        source = controls["source"]
+        if isinstance(source, QLineEdit):
+            source.setText(evidence_data.method or evidence_data.source or "")
+        notes = controls["notes"]
+        if isinstance(notes, QLineEdit):
+            notes.setText(evidence_data.notes or "")
+
+    @staticmethod
+    def _format_number(value: float | None) -> str:
+        return "" if value is None else str(value)
 
     def _refresh_projects(self, selected_identifier: str | None = None) -> None:
         self.project_list.clear()
@@ -124,14 +267,22 @@ class MainWindow(QMainWindow):
         self.name_edit.setEnabled(enabled)
         self.notes_edit.setEnabled(enabled)
         self.save_button.setEnabled(enabled)
+        for controls in self._fields.values():
+            for widget in controls.values():
+                widget.setEnabled(enabled)
         if project is None:
             self.project_heading.setText("Nenhum projeto aberto")
             self.name_edit.clear()
             self.notes_edit.clear()
+            for key in self._fields:
+                self._write_form(key, None)
             return
         self.project_heading.setText("Projeto aberto")
-        self.name_edit.setPlainText(project.name)
+        self.name_edit.setText(project.name)
         self.notes_edit.setPlainText(project.notes)
+        self._write_form("vehicle", project.vehicle)
+        self._write_form("power_unit", project.power_unit)
+        self._write_form("transmission", project.transmission)
         self._refresh_projects(project.identifier)
 
     def _create_project(self) -> None:
@@ -151,9 +302,8 @@ class MainWindow(QMainWindow):
         if item is None:
             self._show_error("Selecione um projeto na lista.")
             return
-        identifier = item.data(Qt.ItemDataRole.UserRole)
         try:
-            self._workspace.open_project(str(identifier))
+            self._workspace.open_project(str(item.data(Qt.ItemDataRole.UserRole)))
         except (ValueError, RuntimeError) as error:
             self._show_error(str(error))
             self._refresh_projects()
@@ -163,8 +313,12 @@ class MainWindow(QMainWindow):
     def _save_project(self) -> None:
         try:
             self._workspace.update_draft(
-                name=self.name_edit.toPlainText(),
-                notes=self.notes_edit.toPlainText(),
+                name=self.name_edit.text(), notes=self.notes_edit.toPlainText()
+            )
+            self._workspace.update_catalog_records(
+                vehicle=self._read_form("vehicle"),
+                power_unit=self._read_form("power_unit"),
+                transmission=self._read_form("transmission"),
             )
             project = self._workspace.save_current()
         except (ValueError, RuntimeError) as error:
@@ -174,4 +328,4 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(f"Projeto «{project.name}» guardado.", 5000)
 
     def _show_error(self, message: str) -> None:
-        QMessageBox.warning(self, "Não foi possível concluir", message)
+        QMessageBox.warning(self, "Não foi possível guardar", message)
