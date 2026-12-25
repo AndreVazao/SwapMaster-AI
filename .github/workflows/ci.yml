@@ -51,3 +51,36 @@ jobs:
 
       - name: Type check
         run: python -m mypy src
+
+  package-windows:
+    name: Windows portable package / smoke test
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install packaging dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[ui,package]"
+
+      - name: Build Windows package
+        run: pyinstaller --clean --noconfirm packaging/SwapMasterAI.spec
+
+      - name: Smoke test packaged executable
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: .\dist\SwapMasterAI\SwapMasterAI.exe --smoke
+
+      - name: Upload Windows package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SwapMasterAI-Windows-${{ github.sha }}
+          path: dist/SwapMasterAI/
+          if-no-files-found: error
+          retention-days: 14
