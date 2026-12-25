@@ -72,6 +72,27 @@ class ProjectWorkspace:
         self._current = replace(self._current, name=clean_name, notes=notes)
         return self._current
 
+    def update_catalog_records(
+        self,
+        *,
+        vehicle: dict[str, str],
+        power_unit: dict[str, str],
+        transmission: dict[str, str],
+    ) -> SwapProject:
+        """Validate all catalogue forms atomically before changing the draft."""
+        if self._current is None:
+            raise ValueError("Abra ou crie primeiro um projeto.")
+        vehicle_record, power_record, transmission_record = build_catalog_records(
+            vehicle, power_unit, transmission
+        )
+        self._current = replace(
+            self._current,
+            vehicle=vehicle_record,
+            power_unit=power_record,
+            transmission=transmission_record,
+        )
+        return self._current
+
     def save_current(self) -> SwapProject:
         if self._current is None:
             raise ValueError("Não existe nenhum projeto aberto para guardar.")
