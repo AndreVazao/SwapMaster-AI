@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from swapmaster.application.example_project import create_or_open_example_project
 from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
 from swapmaster.application.preliminary_assessment import (
     ProjectPreliminaryAssessmentWorkspace,
@@ -97,6 +98,12 @@ class MainWindow(QMainWindow):
         actions.addWidget(self.new_button)
         actions.addWidget(self.open_button)
         left_layout.addLayout(actions)
+        self.example_button: QPushButton | None = None
+        if self._measurement_workspace is not None:
+            self.example_button = QPushButton("Criar projeto de exemplo (inventado)", left)
+            self.example_button.setObjectName("criarProjetoExemploInventado")
+            self.example_button.clicked.connect(self._create_example_project)
+            left_layout.addWidget(self.example_button)
 
         right = QWidget(splitter)
         right_layout = QVBoxLayout(right)
@@ -350,6 +357,23 @@ class MainWindow(QMainWindow):
             return
         self._show_current_project()
         self.statusBar().showMessage(f"Projeto «{project.name}» criado.", 5000)
+
+    def _create_example_project(self) -> None:
+        if self._measurement_workspace is None:
+            self._show_error("A criação do exemplo requer o serviço de medições.")
+            return
+        try:
+            result = create_or_open_example_project(
+                self._workspace, self._measurement_workspace
+            )
+        except (ValueError, RuntimeError) as error:
+            self._show_error(str(error))
+            return
+        self._show_current_project()
+        action = "reaberto" if result.reused else "criado"
+        self.statusBar().showMessage(
+            f"Projeto de exemplo inventado {action}: «{result.project.name}».", 7000
+        )
 
     def _open_selected(self, _item: QListWidgetItem | None = None) -> None:
         item = self.project_list.currentItem()
