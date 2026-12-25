@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
+from pathlib import Path
 
 from swapmaster.application.catalog_forms import build_catalog_records
 from swapmaster.application.project_workspace import ProjectWorkspace
@@ -56,7 +55,7 @@ def test_save_and_reopen_all_three_records_with_evidence(workspace: ProjectWorks
 
 
 def test_project_with_only_vehicle_is_valid(workspace: ProjectWorkspace) -> None:
-    project = workspace.create_project("Só veículo")
+    workspace.create_project("Só veículo")
     workspace.update_catalog_records(
         vehicle=data(manufacturer="Marca", model="Modelo", year="1999"),
         power_unit=EMPTY, transmission=EMPTY,
