@@ -196,12 +196,15 @@ class MainWindow(QMainWindow):
         for widget in controls.values():
             if isinstance(widget, QLineEdit):
                 widget.clear()
-        if isinstance(controls.get("propulsion"), QComboBox):
-            controls["propulsion"].setCurrentIndex(0)  # type: ignore[union-attr]
+        propulsion_control = controls.get("propulsion")
+        if isinstance(propulsion_control, QComboBox):
+            propulsion_control.setCurrentIndex(0)
         evidence = controls["evidence"]
         if isinstance(evidence, QComboBox):
             evidence.setCurrentText("Desconhecido")
-        status = self._status_labels[key]\n        status.setText("Em falta" if record is None else "Registado")\n        if record is None:
+        status = self._status_labels[key]
+        status.setText("Em falta" if record is None else "Registado")
+        if record is None:
             return
 
         values: dict[str, str] = {}
