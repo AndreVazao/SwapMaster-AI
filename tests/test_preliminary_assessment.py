@@ -142,6 +142,7 @@ def test_complete_dimensions_still_require_review_for_unassessed_criteria() -> N
     joined = " ".join(result.reasons)
     assert "geometria dos pontos de fixação" in joined
     assert "posição instalada da caixa" in joined
+    assert "volume de acondicionamento" in joined
     assert result.status is not PreliminaryAssessmentStatus.PRELIMINARY_CANDIDATE
 
 
@@ -161,7 +162,6 @@ def test_main_window_displays_portuguese_preliminary_assessment_panel(
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
     from swapmaster.application.measurement_service import MeasurementService
     from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
-    from swapmaster.application.project_workspace import ProjectWorkspace
     from swapmaster.application.swap_project_service import SwapProjectService
     from swapmaster.infrastructure.persistence.sqlite import (
         SQLiteDatabase,
