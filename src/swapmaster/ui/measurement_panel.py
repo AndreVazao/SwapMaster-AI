@@ -120,8 +120,8 @@ class MeasurementPanel(QWidget):
                 row.setData(Qt.ItemDataRole.UserRole, item.field_path)
                 self.measurement_list.addItem(row)
             self.missing_list.clear()
-            for item in self._workspace.missing_items():
-                self.missing_list.addItem(f"{item.category}: {item.description}")
+            for gap in self._workspace.missing_items():
+                self.missing_list.addItem(f"{gap.category}: {gap.description}")
         except (ValueError, RuntimeError) as error:
             self._show_error(str(error))
 
