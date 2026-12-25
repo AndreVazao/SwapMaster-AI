@@ -160,3 +160,16 @@ def test_selecting_evidence_alone_starts_a_record_and_requires_identity() -> Non
         build_catalog_records(
             data(evidence="Documentado"), EMPTY, EMPTY
         )
+
+
+def test_estimated_evidence_and_notes_are_preserved() -> None:
+    vehicle, _, _ = build_catalog_records(
+        data(manufacturer="Marca", model="Modelo", year="2000",
+             evidence="Estimado", notes="Ano aproximado"),
+        EMPTY, EMPTY,
+    )
+    assert vehicle is not None
+    assert vehicle.evidence.level is EvidenceLevel.ESTIMATED
+    assert vehicle.evidence.notes == "Ano aproximado"
+
+
