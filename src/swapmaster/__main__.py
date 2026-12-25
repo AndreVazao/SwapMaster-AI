@@ -40,7 +40,7 @@ def main() -> int:
     except ImportError:
         parser.error(
             "A interface gráfica requer PySide6. Instale com: "
-            "python -m pip install -e ".[ui]""
+            'python -m pip install -e ".[ui]"'
         )
 
     from swapmaster.ui.main_window import MainWindow

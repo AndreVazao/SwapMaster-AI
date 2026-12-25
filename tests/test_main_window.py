@@ -15,7 +15,7 @@ from swapmaster.infrastructure.persistence.sqlite_projects import SQLiteSwapProj
 def test_main_window_shows_portuguese_safety_notice_and_project_controls(
     tmp_path: Path,
 ) -> None:
-    QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+    QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
     from swapmaster.ui.main_window import MainWindow
 
     application = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
