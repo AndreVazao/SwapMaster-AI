@@ -247,7 +247,19 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [x] Origem, fonte/método, unidade e incerteza opcional com validação localizada e vírgula decimal.
 - [x] Consulta de histórico imutável; correções acrescentam uma revisão.
 - [x] Vista «O que falta» para registos ausentes, origens desconhecidas e medições associadas ainda sem histórico.
-- [ ] Avaliação preliminar em linguagem simples, com resultados conservadores e razões explícitas.
+- [x] Primeira avaliação PT-PT com três estados conservadores e razões ligadas aos dados existentes.
 - [ ] Definição validada dos campos/dimensões/interfaces obrigatórios; não presumir requisitos sem dados de produto.
 
-Esta fatia não altera os modelos de medição nem o esquema SQLite. A persistência é feita pelos serviços e repositórios existentes. A avaliação preliminar permanece fora desta entrega.
+Esta fatia não altera os modelos de medição nem o esquema SQLite. A persistência é feita pelos serviços e repositórios existentes. A primeira avaliação em linguagem simples foi entregue numa fatia posterior, sem adicionar formulários dimensionais nem presumir campos obrigatórios.
+
+
+## Fase 3 — segunda fatia: primeira avaliação em linguagem simples
+
+- [x] Painel PT-PT com «Dados insuficientes», «Precisa de revisão de engenharia» e «Candidato preliminar».
+- [x] Razões baseadas em registos presentes/ausentes, evidência, medições e histórico associado.
+- [x] Executar a avaliação de compatibilidade existente apenas quando os seus dados de entrada estão presentes.
+- [x] Traduzir os critérios relevantes para linguagem simples em português europeu.
+- [x] Manter o aviso preliminar e impedir resultados positivos quando há critérios por avaliar ou evidência não confirmada.
+- [ ] Recolher e validar dimensões, interfaces, posições de instalação e dados de fixação em fatias futuras, caso aprovadas.
+
+A avaliação existente mantém os critérios de geometria de fixação e acondicionamento da caixa por avaliar. Assim, nesta versão, «Candidato preliminar» permanece bloqueado por desenho; não se fabrica um resultado positivo com dados incompletos nem se contorna a avaliação de domínio. Esta entrega não altera modelos, esquema SQLite ou dependências centrais.

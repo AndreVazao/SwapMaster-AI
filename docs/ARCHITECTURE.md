@@ -174,3 +174,10 @@ The optional `ui` extra installs PySide6; the core `dependencies` remains empty.
 ## Desktop measurement presentation — phase 3 first slice
 
 `application/measurement_workspace.py` is the Qt-independent presentation boundary for project-linked measurements. It generates a stable per-project field path from the user's plain-language description, links that path through `ProjectWorkspace`, and delegates revision persistence/history retrieval to the existing `MeasurementService`. `ui/measurement_panel.py` is a thin widget layer; it does not access SQLite. Corrections append a new immutable revision. The missing-data projection reports absent vehicle/power-unit/transmission records, unknown provenance, and linked measurement paths without history. No required-dimension catalogue is inferred from an empty project, and this increment does not yet produce the three-state preliminary compatibility assessment.
+
+
+## Primeira avaliação em linguagem simples
+
+`application/preliminary_assessment.py` projeta os dados do projeto, as origens das evidências, os históricos de medição associados e os resultados de `assess_powertrain_candidate` numa das três mensagens PT-PT. Não executa a avaliação de compatibilidade quando faltam veículo, motor, caixa, dimensões do compartimento/motor, identificadores das interfaces ou valores de binário necessários. Critérios ainda não avaliados e evidência não confirmada impedem «Candidato preliminar». A implementação atual deixa montagem e acondicionamento da caixa por avaliar, pelo que o resultado positivo permanece intencionalmente bloqueado.
+
+`ui/preliminary_assessment_panel.py` é uma camada Qt fina e mantém o aviso preliminar visível. O painel atualiza depois de guardar o projeto ou registar uma medição. Não foram adicionados campos de dimensões, envelopes, pontos de montagem, tabelas obrigatórias ou alterações aos modelos e à persistência.

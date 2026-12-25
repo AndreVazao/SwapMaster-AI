@@ -25,6 +25,9 @@ from PySide6.QtWidgets import (
 )
 
 from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
+from swapmaster.application.preliminary_assessment import (
+    ProjectPreliminaryAssessmentWorkspace,
+)
 from swapmaster.application.project_workspace import ProjectWorkspace
 from swapmaster.domain.catalog import (
     PowerUnit,
@@ -34,6 +37,7 @@ from swapmaster.domain.catalog import (
 )
 from swapmaster.domain.evidence import EvidenceLevel
 from swapmaster.ui.measurement_panel import MeasurementPanel
+from swapmaster.ui.preliminary_assessment_panel import PreliminaryAssessmentPanel
 
 
 SAFETY_NOTICE = (
@@ -54,6 +58,7 @@ class MainWindow(QMainWindow):
         self._workspace = workspace
         self._measurement_workspace = measurement_workspace
         self.measurement_panel: MeasurementPanel | None = None
+        self.assessment_panel: PreliminaryAssessmentPanel | None = None
         self._fields: dict[str, dict[str, QWidget]] = {}
         self._status_labels: dict[str, QLabel] = {}
         self.setWindowTitle("SwapMaster AI")
@@ -129,8 +134,15 @@ class MainWindow(QMainWindow):
         scroll.setWidget(forms)
         right_layout.addWidget(scroll, 1)
         if self._measurement_workspace is not None:
-            self.measurement_panel = MeasurementPanel(self._measurement_workspace)
+            self.assessment_workspace = ProjectPreliminaryAssessmentWorkspace(
+                self._workspace, self._measurement_workspace
+            )
+            self.assessment_panel = PreliminaryAssessmentPanel(self.assessment_workspace)
+            self.measurement_panel = MeasurementPanel(
+                self._measurement_workspace, on_change=self._refresh_assessment
+            )
             right_layout.addWidget(self.measurement_panel, 2)
+            right_layout.addWidget(self.assessment_panel, 1)
 
         self.save_button = QPushButton("Guardar alterações", right)
         self.save_button.clicked.connect(self._save_project)
@@ -300,6 +312,8 @@ class MainWindow(QMainWindow):
         self.save_button.setEnabled(enabled)
         if self.measurement_panel is not None:
             self.measurement_panel.set_project_enabled(enabled)
+        if self.assessment_panel is not None:
+            self.assessment_panel.set_project_enabled(enabled)
         for controls in self._fields.values():
             for widget in controls.values():
                 widget.setEnabled(enabled)
@@ -318,7 +332,12 @@ class MainWindow(QMainWindow):
         self._write_form("transmission", project.transmission)
         if self.measurement_panel is not None:
             self.measurement_panel.refresh()
+        self._refresh_assessment()
         self._refresh_projects(project.identifier)
+
+    def _refresh_assessment(self) -> None:
+        if self.assessment_panel is not None:
+            self.assessment_panel.refresh()
 
     def _create_project(self) -> None:
         name, accepted = QInputDialog.getText(self, "Novo projeto", "Nome do projeto:")

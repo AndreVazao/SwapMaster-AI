@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QComboBox,
@@ -33,9 +35,14 @@ _EVIDENCE_LABELS = {
 class MeasurementPanel(QWidget):
     """Measurement editor, append-only history viewer and missing-data list."""
 
-    def __init__(self, workspace: ProjectMeasurementWorkspace) -> None:
+    def __init__(
+        self,
+        workspace: ProjectMeasurementWorkspace,
+        on_change: Callable[[], None] | None = None,
+    ) -> None:
         super().__init__()
         self._workspace = workspace
+        self._on_change = on_change
         self.setObjectName("painelMedicoes")
         root = QVBoxLayout(self)
         heading = QLabel("Medições do projeto")
@@ -158,6 +165,8 @@ class MeasurementPanel(QWidget):
             self._show_error(str(error))
             return
         self.refresh()
+        if self._on_change is not None:
+            self._on_change()
         self.description.clear()
         self.value.clear()
         self.uncertainty.clear()

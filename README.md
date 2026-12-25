@@ -86,3 +86,10 @@ The next desktop increment adds optional vehicle, motor and gearbox forms. Each 
 ### Medições do projeto — primeira fatia da Fase 3
 
 A área de medições permite registar valores com unidade explícita, incerteza opcional e origem (medido, documentado, estimado ou desconhecido). Os caminhos internos são gerados por projeto e associados a `measurement_field_paths`. O histórico é append-only: uma correção cria uma nova revisão e preserva as anteriores. A vista «O que falta» assinala registos ausentes, origens desconhecidas e caminhos de medição associados sem histórico. A lista de medições obrigatórias ainda não é definida pelo produto; não são inventadas dimensões ou interfaces. A avaliação preliminar em linguagem simples é uma fatia posterior.
+
+
+### Primeira avaliação do projeto — segunda fatia da Fase 3
+
+O painel «Primeira avaliação» apresenta «Dados insuficientes», «Precisa de revisão de engenharia» ou «Candidato preliminar», sempre com razões baseadas nos registos, evidências, medições e avaliação de compatibilidade existente. A avaliação de compatibilidade só é executada quando os dados exigidos pelos critérios existentes estão presentes. Dimensões, interfaces, posições de instalação e dados de fixação ausentes são explicitamente indicados; não são inferidos nem convertidos em medições obrigatórias inventadas.
+
+A avaliação existente mantém critérios de fixação e acondicionamento da caixa por avaliar. Por isso, com a implementação atual, um resultado «Candidato preliminar» não é alcançável: esses critérios continuam a exigir revisão. O painel não contorna essa proteção. Todos os resultados são preliminares e não provam segurança, legalidade nem prontidão para fabricar.
