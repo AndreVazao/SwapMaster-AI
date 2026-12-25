@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from swapmaster.domain.catalog import PowerUnit, PropulsionType, Transmission, VehiclePlatform
+from swapmaster.domain.catalog import (
+    PowerUnit,
+    PropulsionType,
+    Transmission,
+    VehiclePlatform,
+)
 from swapmaster.domain.evidence import Evidence, EvidenceLevel
 
 
