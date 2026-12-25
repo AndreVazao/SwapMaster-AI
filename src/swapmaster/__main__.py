@@ -63,7 +63,9 @@ def _write_startup_error(error: BaseException) -> Path:
     raise OSError(f"Não foi possível escrever o registo de arranque: {last_error}") from error
 
 
-def _build_workspaces(database_path: Path):
+def _build_workspaces(
+    database_path: Path,
+) -> tuple[SQLiteDatabase, ProjectWorkspace, ProjectMeasurementWorkspace]:
     database = SQLiteDatabase(database_path)
     projects = ProjectWorkspace(
         SwapProjectService(SQLiteSwapProjectRepository(database.connection))

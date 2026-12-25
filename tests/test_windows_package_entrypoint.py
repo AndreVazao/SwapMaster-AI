@@ -50,6 +50,22 @@ def test_version_option_exits_without_importing_qt() -> None:
     assert "SwapMaster AI 0.1.0" in result.stdout
 
 
+def test_startup_error_is_written_as_readable_traceback(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import swapmaster.__main__ as entrypoint
+
+    destination = tmp_path / "logs" / "startup.log"
+    monkeypatch.setattr(entrypoint, "_startup_log_path", lambda: destination)
+
+    log_path = entrypoint._write_startup_error(RuntimeError("falha simulada de arranque"))
+
+    content = log_path.read_text(encoding="utf-8")
+    assert log_path == destination
+    assert "falha simulada de arranque" in content
+    assert "Traceback" in content
+
+
 def test_smoke_option_builds_window_headlessly(tmp_path: Path) -> None:
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
