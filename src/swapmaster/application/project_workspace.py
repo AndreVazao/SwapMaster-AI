@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
-from swapmaster.application.catalog_forms import build_catalog_records\nfrom swapmaster.application.swap_project_service import SwapProjectService
+from swapmaster.application.catalog_forms import build_catalog_records
+from swapmaster.application.swap_project_service import SwapProjectService
 from swapmaster.domain.project import SwapProject
 
 
