@@ -170,7 +170,11 @@ class MeasurementPanel(QWidget):
             return
         lines = [f"Caminho interno: {history.field_path}", ""]
         for datum in history.revisions:
-            value = "Desconhecido" if datum.value is None else f"{datum.value:g}".replace(".", ",") + f" {datum.unit.value}"
+            if datum.value is None:
+                value = "Desconhecido"
+            else:
+                formatted_value = f"{datum.value:g}".replace(".", ",")
+                value = f"{formatted_value} {datum.unit.value}"
             lines.append(f"Revisão {datum.revision}: {value}")
             lines.append(f"Origem: {datum.evidence.level.value}")
             if datum.evidence.source:
@@ -178,7 +182,10 @@ class MeasurementPanel(QWidget):
             if datum.evidence.method:
                 lines.append(f"Método: {datum.evidence.method}")
             if datum.uncertainty is not None:
-                lines.append(f"Incerteza: ±{datum.uncertainty:g}".replace(".", ",") + f" {datum.unit.value}")
+                formatted_uncertainty = f"{datum.uncertainty:g}".replace(".", ",")
+                lines.append(
+                    f"Incerteza: ±{formatted_uncertainty} {datum.unit.value}"
+                )
             if datum.evidence.notes:
                 lines.append(f"Notas: {datum.evidence.notes}")
             if datum.recorded_at:
