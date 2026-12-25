@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 from swapmaster.application.project_workspace import ProjectWorkspace
-from swapmaster.domain.catalog import PropulsionType
+from swapmaster.domain.catalog import PowerUnit, PropulsionType, Transmission, VehiclePlatform
 from swapmaster.domain.evidence import EvidenceLevel
 
 
@@ -191,7 +191,9 @@ class MainWindow(QMainWindow):
                 result[name] = widget.text()
         return result
 
-    def _write_form(self, key: str, record: object | None) -> None:
+    def _write_form(
+        self, key: str, record: VehiclePlatform | PowerUnit | Transmission | None
+    ) -> None:
         controls = self._fields[key]
         for widget in controls.values():
             if isinstance(widget, QLineEdit):
@@ -208,30 +210,32 @@ class MainWindow(QMainWindow):
             return
 
         values: dict[str, str] = {}
-        if key == "vehicle":
+        if isinstance(record, VehiclePlatform):
             values = {
-                "manufacturer": getattr(record, "manufacturer"),
-                "model": getattr(record, "model"),
-                "year": str(getattr(record, "model_year")),
+                "manufacturer": record.manufacturer,
+                "model": record.model,
+                "year": str(record.model_year),
             }
-        elif key == "power_unit":
+        elif isinstance(record, PowerUnit):
             propulsion = {
                 PropulsionType.COMBUSTION: "Combustão",
                 PropulsionType.ELECTRIC: "Elétrico",
                 PropulsionType.HYBRID: "Híbrido",
             }
             values = {
-                "manufacturer": getattr(record, "manufacturer"), "model": getattr(record, "model"),
-                "propulsion": propulsion[getattr(record, "propulsion")],
-                "mass": self._format_number(getattr(record, "mass_kg")),
-                "power": self._format_number(getattr(record, "power_kw")),
-                "torque": self._format_number(getattr(record, "torque_nm")),
+                "manufacturer": record.manufacturer,
+                "model": record.model,
+                "propulsion": propulsion[record.propulsion],
+                "mass": self._format_number(record.mass_kg),
+                "power": self._format_number(record.power_kw),
+                "torque": self._format_number(record.torque_nm),
             }
         else:
             values = {
-                "manufacturer": getattr(record, "manufacturer"), "model": getattr(record, "model"),
-                "mass": self._format_number(getattr(record, "mass_kg")),
-                "torque": self._format_number(getattr(record, "input_torque_limit_nm")),
+                "manufacturer": record.manufacturer,
+                "model": record.model,
+                "mass": self._format_number(record.mass_kg),
+                "torque": self._format_number(record.input_torque_limit_nm),
             }
         for name, value in values.items():
             widget = controls[name]
@@ -239,7 +243,7 @@ class MainWindow(QMainWindow):
                 widget.setCurrentText(value)
             elif isinstance(widget, QLineEdit):
                 widget.setText(value)
-        evidence_data = getattr(record, "evidence")
+        evidence_data = record.evidence
         level_labels = {
             EvidenceLevel.CONFIRMED: "Medido",
             EvidenceLevel.DOCUMENTED: "Documentado",
