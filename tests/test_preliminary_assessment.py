@@ -6,6 +6,7 @@ from typing import cast
 
 import pytest
 
+from swapmaster.application.measurement_workspace import ProjectMeasurementWorkspace
 from swapmaster.application.project_workspace import ProjectWorkspace
 from swapmaster.application.preliminary_assessment import (
     PreliminaryAssessmentStatus,
