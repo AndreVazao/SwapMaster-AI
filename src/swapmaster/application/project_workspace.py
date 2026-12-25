@@ -94,6 +94,22 @@ class ProjectWorkspace:
         )
         return self._current
 
+    def link_measurement_field_path(self, field_path: str) -> SwapProject:
+        """Associate a generated measurement path with the open project draft."""
+        if self._current is None:
+            raise ValueError("Abra primeiro um projeto.")
+        clean_path = field_path.strip()
+        if not clean_path:
+            raise ValueError("O caminho interno da medição não pode estar vazio.")
+        if clean_path not in self._current.measurement_field_paths:
+            self._current = replace(
+                self._current,
+                measurement_field_paths=(
+                    *self._current.measurement_field_paths, clean_path
+                ),
+            )
+        return self._current
+
     def save_current(self) -> SwapProject:
         if self._current is None:
             raise ValueError("Não existe nenhum projeto aberto para guardar.")
