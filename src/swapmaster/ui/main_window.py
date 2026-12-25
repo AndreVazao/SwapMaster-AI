@@ -1,3 +1,4 @@
+# ruff: noqa: I001
 """Thin PySide6 widgets for the Portuguese project workspace."""
 
 from __future__ import annotations
