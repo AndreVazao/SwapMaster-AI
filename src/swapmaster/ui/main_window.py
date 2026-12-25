@@ -149,13 +149,15 @@ class MainWindow(QMainWindow):
         layout.addRow("Estado", status)
         for field_key, label in fields:
             if field_key == "propulsion":
-                control = QComboBox(group)
-                control.addItems(["", "Combustão", "Elétrico", "Híbrido"])
+                combo = QComboBox(group)
+                combo.addItems(["", "Combustão", "Elétrico", "Híbrido"])
+                control: QWidget = combo
             else:
-                control = QLineEdit(group)
-                control.setPlaceholderText("Em falta" if field_key in {
+                line_edit = QLineEdit(group)
+                line_edit.setPlaceholderText("Em falta" if field_key in {
                     "power", "torque", "mass"
                 } else "")
+                control = line_edit
             control.setObjectName(f"{key}_{field_key}")
             controls[field_key] = control
             layout.addRow(label, control)
