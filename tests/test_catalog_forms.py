@@ -153,3 +153,10 @@ def test_identifiers_are_generated_and_not_form_fields() -> None:
     assert gearbox is not None and gearbox.identifier
     assert len({vehicle.identifier, motor.identifier, gearbox.identifier}) == 3
     assert motor.propulsion is PropulsionType.HYBRID
+
+
+def test_selecting_evidence_alone_starts_a_record_and_requires_identity() -> None:
+    with pytest.raises(ValueError, match="Veículo incompleto: falta marca, modelo, ano"):
+        build_catalog_records(
+            data(evidence="Documentado"), EMPTY, EMPTY
+        )
