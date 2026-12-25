@@ -226,3 +226,15 @@ Implemented comparison of two named 3D mounting-point sets only after caller exp
 - [ ] User end-to-end verification on the target Windows machine.
 - [ ] Phase 2 follow-up: vehicle, power-unit and transmission data-entry forms with evidence/source capture.
 - [ ] Phase 3: measurement screen and first plain-language preliminary assessment.
+
+
+## First usable product — Phase 2 catalogue forms (second reviewable slice)
+
+- [x] Optional vehicle, power-unit and transmission records edited in the PT-PT desktop workspace.
+- [x] Required identity fields enforced per record; blank sections remain absent and display as missing.
+- [x] Optional mass, power and torque values; decimal comma accepted, invalid and non-positive values rejected.
+- [x] Existing evidence levels mapped to Medido, Documentado, Estimado and Desconhecido without promoting unknown data.
+- [x] Application-generated catalogue identifiers; Qt-independent validation through the workspace boundary.
+- [x] Save/reopen through `SwapProjectService` without changing domain models or JSON schema.
+- [ ] User end-to-end verification of all forms on the target Windows machine.
+- [ ] Phase 3 measurement screen and first preliminary assessment remain out of scope.
