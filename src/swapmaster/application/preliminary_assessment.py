@@ -260,6 +260,11 @@ def assess_project(
         project.vehicle, project.power_unit, project.transmission
     )
     reasons.extend(_criterion_reasons(compatibility))
+    reasons.append(
+        "A avaliação integrada da instalação não pode ser executada: o projeto ainda não "
+        "guarda posições explícitas do motor e da caixa, volume de acondicionamento, "
+        "pontos de fixação do motor e transformação entre referenciais."
+    )
 
     if compatibility.status is CompatibilityStatus.INSUFFICIENT_DATA:
         status = PreliminaryAssessmentStatus.INSUFFICIENT_DATA
