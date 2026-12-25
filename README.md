@@ -76,3 +76,8 @@ python -m swapmaster
 The first desktop increment provides a Portuguese (Portugal) project workspace: create, list, open and save local swap projects. The default SQLite file is stored in the current user's application-data directory. A custom local path can be supplied with `python -m swapmaster --database "C:\\caminho\\swapmaster.sqlite3"`. The application does not use accounts, cloud storage or network services.
 
 For development and tests including the desktop UI, install `python -m pip install -e ".[dev,ui]"`. The core package remains usable and testable without PySide6.
+
+
+### Vehicle, motor and gearbox records
+
+The next desktop increment adds optional vehicle, motor and gearbox forms. Each record is either absent or complete in its required identity fields; missing records and optional numeric values remain explicitly absent. Evidence is captured as measured, documented, estimated or unknown. Measured entries require a source or method, and unknown entries never retain a claimed source. Numeric inputs accept decimal commas. This remains data entry only: no measurements workflow or compatibility assessment is included in this increment.
